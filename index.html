@@ -1,0 +1,2791 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Trắc Nghiệm Trắc Địa Xây Dựng - ĐH Sư Phạm Kỹ Thuật Đà Nẵng</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      scroll-behavior: smooth;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    .question-card {
+      scroll-margin-top: 110px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER CHÍNH -->
+  <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-lg border-b border-blue-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3.5 cursor-pointer" onclick="handleBackToLobbyClick()">
+          <div class="w-12 h-12 rounded-xl bg-blue-600/20 border border-blue-400/30 flex items-center justify-center shrink-0 shadow-inner">
+            <!-- Icon máy kinh vĩ / trắc địa SVG -->
+            <svg class="w-7 h-7 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="9" r="4" />
+              <path d="M5 9h3M16 9h3M12 2v3M12 13v3" />
+              <path d="M7 21l5-5 5 5M12 16v5" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wider text-sky-300 font-semibold">Đại học Đà Nẵng • Trường ĐH Sư phạm Kỹ thuật • Khoa Kỹ thuật Xây dựng</p>
+            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white">ÔN TẬP TRẮC NGHIỆM TRẮC ĐỊA XÂY DỰNG</h1>
+          </div>
+        </div>
+
+        <!-- Nút về trang mở đầu khi đang trong màn hình làm bài -->
+        <div id="headerQuizActions" class="hidden items-center gap-2">
+          <button onclick="handleBackToLobbyClick()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-sky-200 border border-slate-600 transition flex items-center gap-1.5">
+            <span>← Quay lại chọn đề</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MÀN HÌNH 1: MÀN HÌNH MỞ ĐẦU (LANDING / LOBBY SCREEN - CHƯA TÍNH GIỜ)  -->
+  <!-- ===================================================================== -->
+  <section id="lobbyScreen" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Khối Giới thiệu học phần -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+      <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 px-6 sm:px-8 py-7 text-white relative overflow-hidden">
+        <div class="relative z-10 max-w-4xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-400/20 text-sky-200 border border-sky-300/30 mb-3">
+            HỌC PHẦN: TRẮC ĐỊA XÂY DỰNG • KHOA KỸ THUẬT XÂY DỰNG
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+            Hệ thống Ôn tập & Thi thử Trắc nghiệm Trắc địa Xây dựng
+          </h2>
+          <p class="text-sm sm:text-base text-blue-100 mt-2.5 leading-relaxed">
+            Biên soạn và đối chiếu chuẩn xác theo <strong>Bài giảng Trắc địa Xây dựng – GV. Nguyễn Hữu Tuân (2024)</strong>, Trường Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng. Đồng hồ chỉ bắt đầu tính giờ khi bạn chọn một đề thi cụ thể bên dưới.
+          </p>
+        </div>
+      </div>
+
+      <!-- Nội dung trọng tâm học phần & Thống kê nhanh -->
+      <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+            <span class="w-2 h-5 rounded-full bg-blue-600 inline-block"></span>
+            Nội dung trọng tâm của học phần
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-slate-900 mb-1">1. Hệ tọa độ & Độ cao</div>
+              <p class="text-slate-600 leading-relaxed">Mặt Geoid, Ellipsoid, mặt thủy chuẩn quốc gia Hòn Dấu, bài toán thuận/nghịch và chuyền góc định hướng.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-slate-900 mb-1">2. Đo góc & Đo khoảng cách</div>
+              <p class="text-slate-600 leading-relaxed">Đo góc bằng 2 vị trí bàn độ (thuận/đảo kính), góc đứng, góc thiên đỉnh, đo dài quang học tia ngắm ngang & nghiêng.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-slate-900 mb-1">3. Đo cao hình học & Lượng giác</div>
+              <p class="text-slate-600 leading-relaxed">Cấu tạo máy thủy bình Nikon AX-2s, đọc mia chữ E, đo cao từ giữa, đo cao tỏa, đo cao nhiều trạm và đo cao lượng giác.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-slate-900 mb-1">4. Bình sai lưới & Trắc địa công trình</div>
+              <p class="text-slate-600 leading-relaxed">Bình sai đường chuyền kinh vĩ kín, đường chuyền độ cao hở, bố trí độ cao thiết kế, chuyển cao độ lên tầng bằng thước thép.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thống kê ngân hàng câu hỏi & Quy chế làm bài -->
+        <div class="bg-blue-50/70 border border-blue-200/80 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-blue-900 mb-3">Thông tin ngân hàng đề</h3>
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="bg-white rounded-xl p-3 border border-blue-100 text-center">
+                <div class="text-2xl font-extrabold text-blue-700">82</div>
+                <div class="text-[11px] font-semibold text-slate-500 uppercase">Tổng số câu hỏi</div>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-blue-100 text-center">
+                <div class="text-2xl font-extrabold text-indigo-700">03</div>
+                <div class="text-[11px] font-semibold text-slate-500 uppercase">Bộ đề tiêu chuẩn</div>
+              </div>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold">✓</span>
+                <span>Đồng hồ hiện tại <strong>chưa chạy</strong>; chỉ tính giờ khi bạn bấm bắt đầu một đề thi.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold">✓</span>
+                <span>Khi nộp bài, hệ thống tự động thống kê <strong>tỷ lệ hoàn thành (%)</strong>, <strong>thời gian làm hết đề</strong>, điểm thang 10 và lời giải từng bước.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-3 border-t border-blue-200/70 text-[11px] text-blue-800 font-medium flex items-center justify-between">
+            <span>Trạng thái bộ đếm giờ:</span>
+            <span class="font-mono-tech font-bold px-2 py-0.5 rounded bg-white border border-blue-200">00:00 (Đang chờ)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Khu vực chọn đề thi (3 thẻ đề rõ ràng) -->
+    <div class="mb-4 flex items-center justify-between">
+      <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Chọn đề thi để bắt đầu làm bài</h3>
+      <span class="text-xs font-semibold text-slate-500">Nhấn vào đề bất kỳ để khởi động đồng hồ</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Thẻ Đề 1 -->
+      <div class="bg-white rounded-2xl border border-slate-200 hover:border-blue-500 shadow-sm hover:shadow-lg transition-all p-6 flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-lg bg-blue-100 text-blue-800 font-extrabold text-xs uppercase">Đề số 1</span>
+            <span class="font-mono-tech text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">30 câu • 50 phút</span>
+          </div>
+          <h4 class="text-lg font-extrabold text-slate-900 group-hover:text-blue-700 transition-colors mb-2">
+            Đề thi Trắc nghiệm Trắc địa – Đề 1
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+            Tập trung vào lưới khống chế, đường đồng mức, đọc mia chữ E, bài toán thuận/nghịch/chuyền góc, đo cao tỏa, chuyển cao độ lên tầng bằng thước thép, bình sai tam giác khép kín, cấu tạo máy thủy bình và đo cao lượng giác.
+          </p>
+        </div>
+        <button onclick="startExamFromLobby(1)" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2">
+          <span>Bắt đầu làm Đề 1</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <!-- Thẻ Đề 2 -->
+      <div class="bg-white rounded-2xl border border-slate-200 hover:border-indigo-500 shadow-sm hover:shadow-lg transition-all p-6 flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-800 font-extrabold text-xs uppercase">Đề số 2</span>
+            <span class="font-mono-tech text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">22 câu • 50 phút</span>
+          </div>
+          <h4 class="text-lg font-extrabold text-slate-900 group-hover:text-indigo-700 transition-colors mb-2">
+            Đề ôn tập Trắc địa Xây dựng – Đề 2
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+            Tập trung vào trắc địa công trình, đọc mia chữ E, bài toán thuận/nghịch, đo cao nhiều trạm, bố trí độ cao thiết kế, chuyển cao độ lên tầng và cụm 5 câu bình sai đường chuyền độ cao hở 4 đoạn (1–2–3–4–5).
+          </p>
+        </div>
+        <button onclick="startExamFromLobby(2)" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2">
+          <span>Bắt đầu làm Đề 2</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <!-- Thẻ Đề 3 -->
+      <div class="bg-white rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-lg transition-all p-6 flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase">Đề số 3</span>
+            <span class="font-mono-tech text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">30 câu • 50 phút</span>
+          </div>
+          <h4 class="text-lg font-extrabold text-slate-900 group-hover:text-emerald-700 transition-colors mb-2">
+            Bài tập ôn tập Trắc địa Xây dựng – Đề 3
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+            Tập trung vào đo góc bằng 2 vị trí bàn độ (bảng số & màn hình LCD máy kinh vĩ điện tử Nikon), đo dài tia ngắm nghiêng, đọc mia chữ E, mặt Geoid & Hòn Dấu, cấu tạo máy thủy bình Nikon AX-2s, sai số Bessel và bình sai tam giác kín A–B–C–A.
+          </p>
+        </div>
+        <button onclick="startExamFromLobby(3)" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+          <span>Bắt đầu làm Đề 3</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MÀN HÌNH 2: MÀN HÌNH LÀM BÀI THI & KẾT QUẢ (QUIZ SCREEN)             -->
+  <!-- ===================================================================== -->
+  <div id="quizScreen" class="hidden flex-1 flex-col">
+    <!-- THANH CÔNG CỤ DÍNH PHÍA TRÊN (STICKY BAR) -->
+    <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-4">
+          <button onclick="handleBackToLobbyClick()" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition">
+            ← Chọn đề khác
+          </button>
+
+          <!-- Đồng hồ đếm thời gian làm bài thực tế -->
+          <div class="flex items-center gap-2 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-xl">
+            <svg class="w-5 h-5 text-blue-600 animate-pulse" id="timerIcon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="13" r="8" />
+              <path d="M12 9v4l2.5 2.5M9 3h6M12 3v2" />
+            </svg>
+            <div>
+              <div class="text-[10px] uppercase font-bold text-slate-500 leading-none">Thời gian làm bài</div>
+              <div id="timerDisplay" class="font-mono-tech text-base sm:text-lg font-bold text-slate-900 leading-tight">00:00</div>
+            </div>
+          </div>
+
+          <!-- Tiến độ chọn câu -->
+          <div class="flex items-center gap-2.5 bg-blue-50/80 border border-blue-200/80 px-3 py-1.5 rounded-xl">
+            <div>
+              <div class="text-[10px] uppercase font-bold text-blue-700 leading-none">Tiến độ hoàn thành</div>
+              <div class="text-sm sm:text-base font-bold text-blue-950 leading-tight">
+                <span id="answeredCount">0</span>/<span id="totalCount">30</span> câu
+                <span id="livePercentBadge" class="ml-1 text-xs font-semibold px-1.5 py-0.5 rounded bg-blue-600 text-white">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Các nút thao tác -->
+        <div class="flex items-center gap-2">
+          <button onclick="resetCurrentExam()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M4 4v5h5M20 20v-5h-5" />
+              <path d="M20.49 9A9 9 0 0 0 5.64 5.64L4 7m16 10l-1.64 1.36A9 9 0 0 1 3.51 15" />
+            </svg>
+            <span>Làm lại đề này</span>
+          </button>
+
+          <button onclick="handleSubmitClick()" id="submitBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-600/20 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Nộp bài & Chấm điểm</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NỘI DUNG LÀM BÀI -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <!-- BẢNG TỔNG KẾT KẾT QUẢ (Ẩn khi chưa nộp) -->
+      <section id="resultBanner" class="hidden mb-6 bg-white rounded-2xl border-2 border-blue-600 shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-700 to-indigo-800 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center font-bold text-lg">✓</span>
+            <div>
+              <h2 class="text-lg font-extrabold tracking-tight" id="resultExamTitle">KẾT QUẢ BÀI LÀM - ĐỀ SỐ 1</h2>
+              <p class="text-xs text-blue-100">Đối chiếu theo Bài giảng Trắc địa Xây dựng – GV. Nguyễn Hữu Tuân (ĐH SPKT Đà Nẵng)</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="resetCurrentExam()" class="px-3.5 py-1.5 rounded-lg bg-white text-blue-800 font-bold text-xs hover:bg-blue-50 transition shadow">
+              Làm lại đề này
+            </button>
+            <button onclick="handleBackToLobbyClick()" class="px-3.5 py-1.5 rounded-lg bg-blue-950/60 text-white border border-white/30 font-bold text-xs hover:bg-blue-950 transition">
+              Chọn đề khác (Về trang chủ)
+            </button>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- 1. Tỷ lệ hoàn thành bài thi -->
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-4">
+            <div class="text-xs font-bold uppercase text-sky-700 mb-1">1. Tỷ lệ hoàn thành bài thi</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-sky-950" id="statCompletionPercent">100%</div>
+            <div class="text-xs text-sky-800 mt-1 font-medium" id="statCompletionDetail">Đã làm 30/30 câu • Chưa làm: 0 câu</div>
+            <div class="w-full bg-sky-200 h-2 rounded-full mt-2.5 overflow-hidden">
+              <div id="statCompletionBar" class="bg-sky-600 h-full rounded-full transition-all duration-500" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <!-- 2. Thời gian làm hết đề -->
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+            <div class="text-xs font-bold uppercase text-amber-700 mb-1">2. Thời gian làm hết đề</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-950" id="statTimeTaken">0 phút 0 giây</div>
+            <div class="text-xs text-amber-800 mt-1 font-medium" id="statTimeCompare">Thời gian gợi ý: 50 phút</div>
+          </div>
+
+          <!-- 3. Kết quả đúng/sai & Điểm số thang 10 -->
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+            <div class="text-xs font-bold uppercase text-emerald-700 mb-1">3. Kết quả & Điểm số (Thang 10)</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-700" id="statScore10">0.00 / 10</div>
+            <div class="text-xs text-emerald-800 mt-1 font-medium" id="statCorrectCount">Đúng: 0 • Sai: 0 • Bỏ trống: 0</div>
+          </div>
+
+          <!-- 4. Đánh giá mức độ đạt chuẩn -->
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4">
+            <div class="text-xs font-bold uppercase text-indigo-700 mb-1">4. Đánh giá mức độ đạt chuẩn</div>
+            <div class="text-xl sm:text-2xl font-extrabold text-indigo-950" id="statGradeLabel">Cần ôn thêm</div>
+            <div class="text-xs text-indigo-800 mt-1 font-medium" id="statAccuracyPercent">Tỷ lệ trả lời đúng: 0%</div>
+          </div>
+        </div>
+
+        <!-- Bộ lọc xem lại bài làm sau khi nộp -->
+        <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase text-slate-600">Lọc danh sách câu hỏi:</span>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setResultFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition">Tất cả câu hỏi</button>
+            <button onclick="setResultFilter('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-rose-700 border border-rose-200 hover:bg-rose-50 transition">Chỉ câu làm sai</button>
+            <button onclick="setResultFilter('unanswered')" id="filter-unanswered" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-amber-700 border border-amber-200 hover:bg-amber-50 transition">Chỉ câu chưa làm</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYOUT 2 CỘT: CÂU HỎI BÊN TRÁI + QUESTION PALETTE BÊN PHẢI -->
+      <div class="flex flex-col lg:flex-row gap-6 items-start">
+        <!-- CỘT DANH SÁCH CÂU HỎI -->
+        <div class="w-full lg:flex-1 space-y-5" id="questionsContainer">
+          <!-- Render động bằng JavaScript -->
+        </div>
+
+        <!-- CỘT BẢNG ĐIỀU HƯỚNG CÂU HỎI (QUESTION PALETTE) -->
+        <aside class="w-full lg:w-80 lg:sticky lg:top-20 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 shrink-0">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+            <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wide">Danh sách câu hỏi</h3>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600" id="paletteExamLabel">Đề 1</span>
+          </div>
+
+          <!-- Chú thích màu -->
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 mb-4" id="paletteLegend">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+              <span>Chưa chọn</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-blue-600 inline-block"></span>
+              <span>Đã chọn</span>
+            </div>
+            <div class="flex items-center gap-1.5 hidden submitted-legend">
+              <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span>
+              <span>Đúng</span>
+            </div>
+            <div class="flex items-center gap-1.5 hidden submitted-legend">
+              <span class="w-3.5 h-3.5 rounded bg-rose-600 inline-block"></span>
+              <span>Sai / Bỏ qua</span>
+            </div>
+          </div>
+
+          <!-- Lưới số câu hỏi -->
+          <div class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-2" id="questionPaletteGrid">
+            <!-- Render động -->
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 space-y-2">
+            <button onclick="handleSubmitClick()" id="paletteSubmitBtn" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition shadow-sm">
+              Nộp bài & Xem đáp án
+            </button>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
+              ↑ Lên đầu trang
+            </button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-5 mt-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>Hệ thống ôn tập Trắc địa Xây dựng • Biên soạn theo Bài giảng GV. Nguyễn Hữu Tuân (ĐH SPKT – ĐH Đà Nẵng)</p>
+      <p class="text-slate-500">Phiên làm bài độc lập (Stateless) • Dữ liệu tự động làm mới khi tải lại trang</p>
+    </div>
+  </footer>
+
+  <!-- HỘP THOẠI XÁC NHẬN TÙY CHỈNH (KHÔNG DÙNG window.confirm / alert) -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 transform transition-all">
+      <div class="flex items-start gap-3.5">
+        <div id="modalIconBg" class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 font-bold text-lg">
+          !
+        </div>
+        <div class="flex-1">
+          <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Xác nhận nộp bài</h3>
+          <p id="modalMessage" class="text-sm text-slate-600 mt-1.5 leading-relaxed">Bạn còn câu hỏi chưa hoàn thành. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?</p>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button onclick="closeCustomModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          Quay lại làm tiếp
+        </button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 transition shadow">
+          Xác nhận
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KHO HÌNH VẼ KỸ THUẬT SVG CHUẨN XÁC CHO TỪNG DẠNG BÀI TRẮC ĐỊA
+    // =========================================================================
+
+    /**
+     * 1. Mia chữ E trong ống kính máy thủy bình (Đề 1 - Câu 6 & Đề 2 - Câu 6)
+     * Chỉ số: Chỉ trên t = 1501, Chỉ giữa g = 1422, Chỉ dưới d = 1345
+     */
+    function svgMiaChuE_1501() {
+      return `
+      <div class="my-3 flex flex-col items-center">
+        <svg viewBox="0 0 320 320" class="w-60 h-60 sm:w-68 sm:h-68 rounded-full shadow-md border-4 border-slate-700 bg-slate-500">
+          <defs>
+            <clipPath id="lensClip1">
+              <circle cx="160" cy="160" r="142" />
+            </clipPath>
+          </defs>
+          <rect width="320" height="320" fill="#64748b" />
+          <g clip-path="url(#lensClip1)">
+            <circle cx="160" cy="160" r="142" fill="#ffffff" />
+            <!-- Thân mia trắng viền đen -->
+            <rect x="136" y="10" width="48" height="300" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+            <line x1="160" y1="10" x2="160" y2="310" stroke="#0f172a" stroke-width="1.2" />
+
+            <!-- Các vạch chia mm: tỷ lệ 10mm (1cm) = 8px. Mốc 1400mm tại y = 178 -->
+            <!-- Vùng 1500 - 1550 (Chữ E đỏ) -->
+            <rect x="137" y="58" width="22" height="8" fill="#dc2626" />
+            <rect x="137" y="74" width="22" height="8" fill="#dc2626" />
+            <rect x="137" y="90" width="22" height="8" fill="#dc2626" />
+            <rect x="137" y="58" width="7" height="40" fill="#dc2626" />
+            <!-- Vạch 1450 - 1500 -->
+            <rect x="137" y="106" width="16" height="8" fill="#dc2626" />
+            <rect x="137" y="122" width="16" height="8" fill="#dc2626" />
+            <line x1="160" y1="98" x2="184" y2="98" stroke="#0f172a" stroke-width="1.5" />
+            <text x="163" y="120" font-size="16" font-weight="800" fill="#0f172a" font-family="Inter, sans-serif">15</text>
+
+            <!-- Vùng 1400 - 1450 (Chữ E đỏ) -->
+            <rect x="137" y="138" width="22" height="8" fill="#dc2626" />
+            <rect x="137" y="154" width="22" height="8" fill="#dc2626" />
+            <rect x="137" y="170" width="22" height="8" fill="#dc2626" />
+            <rect x="137" y="138" width="7" height="40" fill="#dc2626" />
+            <!-- Vạch 1350 - 1400 -->
+            <rect x="137" y="186" width="16" height="8" fill="#dc2626" />
+            <rect x="137" y="202" width="16" height="8" fill="#dc2626" />
+            <line x1="160" y1="178" x2="184" y2="178" stroke="#0f172a" stroke-width="1.5" />
+            <text x="163" y="200" font-size="16" font-weight="800" fill="#0f172a" font-family="Inter, sans-serif">14</text>
+
+            <!-- Vùng 1300 - 1350 (Chữ E đỏ) -->
+            <rect x="137" y="218" width="22" height="8" fill="#dc2626" />
+            <rect x="137" y="234" width="22" height="8" fill="#dc2626" />
+            <rect x="137" y="250" width="22" height="8" fill="#dc2626" />
+            <rect x="137" y="218" width="7" height="40" fill="#dc2626" />
+            <!-- Vạch 1250 - 1300 -->
+            <rect x="137" y="266" width="16" height="8" fill="#dc2626" />
+            <rect x="137" y="282" width="16" height="8" fill="#dc2626" />
+            <line x1="160" y1="258" x2="184" y2="258" stroke="#0f172a" stroke-width="1.5" />
+            <text x="163" y="280" font-size="16" font-weight="800" fill="#0f172a" font-family="Inter, sans-serif">13</text>
+
+            <!-- Dây chữ thập của ống kính -->
+            <!-- Dây đứng -->
+            <line x1="160" y1="18" x2="160" y2="302" stroke="#0f172a" stroke-width="1.4" />
+            <!-- Dây chỉ trên tại t = 1501mm (ngay trên vạch 1500 y=98 -> y=97.2) -->
+            <line x1="112" y1="97" x2="208" y2="97" stroke="#0f172a" stroke-width="1.8" />
+            <!-- Dây chỉ giữa tại g = 1422mm (y = 178 - 2.2*8 = 160.4) -->
+            <line x1="25" y1="160" x2="295" y2="160" stroke="#0f172a" stroke-width="2.1" />
+            <!-- Dây chỉ dưới tại d = 1345mm (y = 258 - 4.5*8 = 222) -->
+            <line x1="112" y1="222" x2="208" y2="222" stroke="#0f172a" stroke-width="1.8" />
+          </g>
+        </svg>
+        <span class="text-xs text-slate-500 mt-1.5 italic">Hình ảnh đọc mia chữ E qua ống kính máy thủy bình</span>
+      </div>`;
+    }
+
+    /**
+     * 2. Sơ đồ đường chuyền A-B-M với góc bằng beta bên trái (Đề 1 - Câu 9 & Đề 2 - Câu 9)
+     */
+    function svgDuongChuyenABM() {
+      return `
+      <div class="my-3 flex flex-col items-center">
+        <svg viewBox="0 0 420 200" class="w-full max-w-md bg-white border border-slate-200 rounded-xl p-2 shadow-xs">
+          <defs>
+            <marker id="arrowB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
+            </marker>
+          </defs>
+          <!-- Đường thẳng A-B và B-M -->
+          <line x1="75" y1="45" x2="175" y2="155" stroke="#0f172a" stroke-width="2.5" />
+          <line x1="175" y1="155" x2="355" y2="70" stroke="#0f172a" stroke-width="2.5" />
+          <!-- Các điểm nút -->
+          <circle cx="75" cy="45" r="4.5" fill="#0f172a" />
+          <circle cx="175" cy="155" r="5" fill="#0284c7" />
+          <circle cx="355" cy="70" r="4.5" fill="#0f172a" />
+          <!-- Cung góc beta -->
+          <path d="M 148 125 A 42 42 0 0 1 212 137" fill="none" stroke="#0284c7" stroke-width="2" marker-start="url(#arrowB)" marker-end="url(#arrowB)" />
+          <!-- Nhãn chữ -->
+          <text x="52" y="42" font-size="18" font-weight="800" fill="#0f172a" font-family="serif">A</text>
+          <text x="169" y="182" font-size="18" font-weight="800" fill="#0f172a" font-family="serif">B</text>
+          <text x="364" y="66" font-size="18" font-weight="800" fill="#0f172a" font-family="serif">M</text>
+          <text x="176" y="114" font-size="17" font-weight="700" fill="#0284c7" font-family="serif">β</text>
+        </svg>
+        <span class="text-xs text-slate-500 mt-1 italic">Sơ đồ đường chuyền A–B–M (góc ngoặt trái β)</span>
+      </div>`;
+    }
+
+    /**
+     * 3. Sơ đồ chuyển cao độ lên tầng bằng máy thủy bình + thước thép (Đề 1 - Câu 17 & Đề 2 - Câu 17)
+     */
+    function svgChuyenCaoDoLenTang() {
+      return `
+      <div class="my-3 flex flex-col items-center">
+        <svg viewBox="0 0 520 280" class="w-full max-w-lg bg-white border border-slate-200 rounded-xl p-2 shadow-xs">
+          <!-- Mặt đất tự nhiên -->
+          <polyline points="20,245 100,250 210,242 500,245" fill="none" stroke="#334155" stroke-width="2" />
+          <!-- Tòa nhà cao tầng -->
+          <rect x="330" y="75" width="120" height="170" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5" />
+          <!-- Cửa sổ tòa nhà -->
+          <rect x="372" y="102" width="36" height="18" fill="#e2e8f0" stroke="#334155" stroke-width="1.5" />
+          <rect x="372" y="145" width="36" height="18" fill="#e2e8f0" stroke="#334155" stroke-width="1.5" />
+          <rect x="372" y="190" width="36" height="18" fill="#e2e8f0" stroke="#334155" stroke-width="1.5" />
+
+          <!-- Mia tại A (dưới đất) -->
+          <line x1="75" y1="165" x2="75" y2="248" stroke="#0f172a" stroke-width="3.5" />
+          <text x="68" y="268" font-size="18" font-weight="800" fill="#0f172a">A</text>
+          <text x="55" y="205" font-size="17" font-weight="700" fill="#dc2626">s</text>
+
+          <!-- Máy thủy bình dưới đất -->
+          <rect x="172" y="193" width="36" height="10" rx="2" fill="#0f172a" />
+          <line x1="190" y1="203" x2="173" y2="243" stroke="#0f172a" stroke-width="2" />
+          <line x1="190" y1="203" x2="190" y2="243" stroke="#0f172a" stroke-width="2" />
+          <line x1="190" y1="203" x2="207" y2="243" stroke="#0f172a" stroke-width="2" />
+
+          <!-- Giá treo thước thép trên sân thượng -->
+          <polyline points="330,75 305,35 345,75" fill="none" stroke="#0f172a" stroke-width="2.5" />
+          <!-- Dây thước thép treo thẳng đứng + quả nặng -->
+          <line x1="305" y1="35" x2="305" y2="232" stroke="#0284c7" stroke-width="1.8" />
+          <polygon points="292,232 318,232 313,242 297,242" fill="none" stroke="#0f172a" stroke-width="1.5" />
+          <rect x="301" y="228" width="8" height="5" fill="#0f172a" />
+          <text x="195" y="162" font-size="15" font-weight="700" fill="#0284c7">Thước thép</text>
+
+          <!-- Tia ngắm máy dưới đất (s -> b) -->
+          <line x1="75" y1="198" x2="305" y2="198" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="7,5" />
+          <text x="313" y="204" font-size="17" font-weight="700" fill="#dc2626">b</text>
+
+          <!-- Máy thủy bình trên tầng -->
+          <rect x="362" y="34" width="34" height="9" rx="2" fill="#0f172a" />
+          <line x1="379" y1="43" x2="365" y2="75" stroke="#0f172a" stroke-width="1.8" />
+          <line x1="379" y1="43" x2="379" y2="75" stroke="#0f172a" stroke-width="1.8" />
+          <line x1="379" y1="43" x2="393" y2="75" stroke="#0f172a" stroke-width="1.8" />
+
+          <!-- Mia tại B (trên tầng) -->
+          <line x1="435" y1="18" x2="435" y2="75" stroke="#0f172a" stroke-width="3.5" />
+          <text x="428" y="95" font-size="18" font-weight="800" fill="#0f172a">B</text>
+
+          <!-- Tia ngắm máy trên tầng (a -> t) -->
+          <line x1="305" y1="38" x2="435" y2="38" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6,4" />
+          <text x="288" y="43" font-size="17" font-weight="700" fill="#dc2626">a</text>
+          <text x="444" y="43" font-size="17" font-weight="700" fill="#dc2626">t</text>
+        </svg>
+        <span class="text-xs text-slate-500 mt-1 italic">Sơ đồ truyền cao độ lên tầng bằng máy thủy bình kết hợp thước thép</span>
+      </div>`;
+    }
+
+    /**
+     * 4. Sơ đồ đường chuyền độ cao hở A=1 -> 2 -> 3 -> 4 -> B=5 (Đề 2 - Câu 18–22)
+     */
+    function svgDuongChuyenHo() {
+      return `
+      <div class="my-3 flex flex-col items-center">
+        <svg viewBox="0 0 540 120" class="w-full max-w-xl bg-white border border-slate-200 rounded-xl p-2 shadow-xs">
+          <!-- Mốc tam giác A=1 -->
+          <polygon points="48,30 39,46 57,46" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+          <text x="24" y="66" font-size="16" font-weight="800" fill="#0f172a">A=1</text>
+          <!-- Mốc tam giác B=5 -->
+          <polygon points="485,22 476,38 494,38" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+          <text x="498" y="38" font-size="16" font-weight="800" fill="#0f172a">B=5</text>
+
+          <!-- Các đoạn tuyến -->
+          <line x1="56" y1="40" x2="145" y2="75" stroke="#0f172a" stroke-width="2.2" />
+          <line x1="185" y1="75" x2="270" y2="42" stroke="#0f172a" stroke-width="2.2" />
+          <line x1="270" y1="42" x2="355" y2="75" stroke="#0f172a" stroke-width="2.2" />
+          <line x1="395" y1="75" x2="478" y2="33" stroke="#0f172a" stroke-width="2.2" />
+
+          <!-- Điểm 3 -->
+          <circle cx="270" cy="42" r="4.5" fill="#dc2626" />
+          <text x="265" y="65" font-size="16" font-weight="800" fill="#dc2626">3</text>
+
+          <!-- Nhãn cạnh -->
+          <text x="98" y="46" font-size="15" font-weight="600" fill="#334155">S₁₂</text>
+          <text x="215" y="48" font-size="15" font-weight="600" fill="#334155">S₂₃</text>
+          <text x="310" y="48" font-size="15" font-weight="600" fill="#334155">S₃₄</text>
+          <text x="422" y="46" font-size="15" font-weight="600" fill="#334155">S₄₅</text>
+        </svg>
+      </div>`;
+    }
+
+    /**
+     * 5. Máy thủy bình Nikon AX-2s với chú thích 1 đến 8 (Đề 1 - Câu 29 & Đề 3 - Câu 9)
+     * Dựng lại chuẩn xác hình ảnh phối cảnh thực tế của máy thủy bình Nikon AX-2s (1..8)
+     */
+    function svgMayThuyBinhNikon() {
+      return `
+      <div class="my-3 flex flex-col items-center">
+        <div class="w-full max-w-md bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-xs flex flex-col items-center">
+          <svg viewBox="0 0 420 295" class="w-full h-auto select-none">
+            <defs>
+              <!-- Đổ bóng mềm cho thân máy -->
+              <filter id="nikonShadow" x="-10%" y="-10%" width="125%" height="125%">
+                <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.16" />
+              </filter>
+
+              <!-- Gradient thân máy trắng ngà -->
+              <linearGradient id="bodyWhite" x1="0%" y1="0%" x2="10%" y2="100%">
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="55%" stop-color="#e2e8f0" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+
+              <!-- Gradient mặt trên sáng hơn -->
+              <linearGradient id="topDeck" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+
+              <!-- Gradient đế máy hợp kim xám bạc -->
+              <linearGradient id="baseMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#94a3b8" />
+                <stop offset="35%" stop-color="#cbd5e1" />
+                <stop offset="70%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#64748b" />
+              </linearGradient>
+
+              <!-- Gradient các núm vặn đen nhám có khía -->
+              <linearGradient id="knobBlack" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#334155" />
+                <stop offset="50%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#090d16" />
+              </linearGradient>
+
+              <!-- Gradient thấu kính vật -->
+              <radialGradient id="objectiveLens" cx="38%" cy="38%" r="62%">
+                <stop offset="0%" stop-color="#334155" />
+                <stop offset="55%" stop-color="#0f172a" />
+                <stop offset="100%" stop-color="#020617" />
+              </radialGradient>
+            </defs>
+
+            <g filter="url(#nikonShadow)">
+              <!-- ================= 1. ĐẾ MÁY (TRIVET BASE) ================= -->
+              <path d="M 134 238 L 134 256 C 134 274 282 274 282 256 L 282 238 Z" fill="url(#baseMetal)" stroke="#475569" stroke-width="1.2" />
+              <ellipse cx="208" cy="238" rx="74" ry="16" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" />
+              <ellipse cx="208" cy="237" rx="58" ry="11" fill="#94a3b8" />
+
+              <!-- ================= 2. BA ỐC CÂN BẰNG MÁY ================= -->
+              <!-- Trục giữa -->
+              <rect x="196" y="205" width="24" height="32" fill="#475569" />
+              <!-- Ốc cân trái -->
+              <g>
+                <rect x="142" y="198" width="16" height="16" fill="#cbd5e1" stroke="#64748b" stroke-width="1" />
+                <path d="M 132 212 L 132 231 C 132 239 170 239 170 231 L 170 212 Z" fill="url(#knobBlack)" />
+                <ellipse cx="151" cy="212" rx="19" ry="6.5" fill="#334155" stroke="#0f172a" stroke-width="1" />
+                <!-- Khía dọc trên ốc -->
+                <line x1="138" y1="215" x2="138" y2="233" stroke="#475569" stroke-width="1.3" />
+                <line x1="145" y1="217" x2="145" y2="235" stroke="#475569" stroke-width="1.3" />
+                <line x1="153" y1="217" x2="153" y2="235" stroke="#475569" stroke-width="1.3" />
+                <line x1="161" y1="216" x2="161" y2="234" stroke="#475569" stroke-width="1.3" />
+              </g>
+              <!-- Ốc cân phải (vị trí số 2 chỉ vào) -->
+              <g>
+                <rect x="256" y="195" width="18" height="16" fill="#cbd5e1" stroke="#64748b" stroke-width="1" />
+                <path d="M 244 208 L 244 228 C 244 237 288 237 288 228 L 288 208 Z" fill="url(#knobBlack)" />
+                <ellipse cx="266" cy="208" rx="22" ry="7" fill="#334155" stroke="#0f172a" stroke-width="1" />
+                <line x1="251" y1="211" x2="251" y2="230" stroke="#475569" stroke-width="1.4" />
+                <line x1="259" y1="213" x2="259" y2="232" stroke="#475569" stroke-width="1.4" />
+                <line x1="268" y1="213" x2="268" y2="232" stroke="#475569" stroke-width="1.4" />
+                <line x1="277" y1="212" x2="277" y2="231" stroke="#475569" stroke-width="1.4" />
+              </g>
+
+              <!-- Bệ tam giác trên ốc cân -->
+              <path d="M 132 192 C 132 212 286 212 286 192 L 286 184 L 132 184 Z" fill="url(#bodyWhite)" stroke="#94a3b8" stroke-width="1" />
+
+              <!-- Vành chia độ ngang màu đen có vạch trắng -->
+              <path d="M 122 178 C 122 206 292 206 292 178 L 292 168 L 122 168 Z" fill="#18181b" stroke="#09090b" stroke-width="1" />
+              <path d="M 128 184 C 165 202 248 202 286 184" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="2,4" />
+
+              <!-- ================= 7. ỐC ĐIỀU QUANG (NẰM PHÍA SAU BÊN TRÁI) ================= -->
+              <g transform="translate(136, 94) rotate(-18)">
+                <ellipse cx="0" cy="0" rx="22" ry="20" fill="url(#knobBlack)" stroke="#090d16" stroke-width="1.2" />
+                <ellipse cx="-3" cy="-2" rx="16" ry="14" fill="#1e293b" stroke="#475569" stroke-width="1.2" />
+                <!-- Khía răng cưa -->
+                <path d="M -18 -8 L -12 -14 M -10 -16 L -2 -18 M 6 -17 L 13 -13 M 16 -6 L 18 2" stroke="#64748b" stroke-width="2" stroke-linecap="round" />
+              </g>
+
+              <!-- ================= THÂN CHÍNH MÁY THỦY BÌNH NIKON AX-2s ================= -->
+              <!-- Phần bệ thân dưới -->
+              <path d="M 130 165 C 130 188 286 188 286 165 L 286 144 L 130 144 Z" fill="url(#bodyWhite)" stroke="#94a3b8" stroke-width="1" />
+
+              <!-- Khối hộp buồng lăng kính phía sau (phải) -->
+              <path d="M 188 84 L 268 46 L 316 58 L 318 112 L 286 148 L 188 148 Z" fill="url(#bodyWhite)" stroke="#94a3b8" stroke-width="1.1" />
+              <!-- Nắp trên vát góc phối cảnh 3D -->
+              <polygon points="188,84 268,46 316,58 242,96" fill="url(#topDeck)" stroke="#cbd5e1" stroke-width="1" />
+              <!-- Các hốc vít trên nắp máy -->
+              <path d="M 244 82 L 253 77 L 256 84 L 247 89 Z" fill="#64748b" />
+              <path d="M 294 64 L 302 60 L 304 67 L 296 71 Z" fill="#64748b" />
+              <!-- 8. Khe ngắm sơ bộ trên đỉnh -->
+              <polygon points="244,58 258,52 266,55 252,61" fill="#1e293b" />
+              <polygon points="276,47 284,44 288,47 280,50" fill="#334155" />
+
+              <!-- Nhãn hiệu Nikon AX-2s bên hông -->
+              <g transform="translate(248, 108) skewY(-22)">
+                <rect x="0" y="0" width="54" height="17" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1" />
+                <rect x="2" y="2" width="23" height="13" rx="1" fill="#0f172a" />
+                <text x="4" y="11.5" font-size="7.2" font-weight="800" font-style="italic" fill="#ffffff" font-family="Inter, sans-serif">Nikon</text>
+                <text x="27" y="11.5" font-size="8.2" font-weight="800" fill="#0f172a" font-family="Inter, sans-serif">AX-2s</text>
+              </g>
+
+              <!-- Ống kính trụ tròn hướng sang trái -->
+              <path d="M 88 110 L 200 76 C 216 74 226 116 212 128 L 96 164 Z" fill="url(#bodyWhite)" stroke="#94a3b8" stroke-width="1.1" />
+              <!-- Điểm nhấn sáng dọc thân ống kính -->
+              <path d="M 94 116 L 198 84" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />
+              <!-- Tem nhỏ AX-2s trên thân ống -->
+              <g transform="translate(154, 134) rotate(-17)">
+                <rect x="0" y="0" width="22" height="7" rx="1" fill="#1e293b" />
+                <text x="2" y="5.5" font-size="5" font-weight="700" fill="#f8fafc" font-family="sans-serif">20X</text>
+              </g>
+
+              <!-- ================= 6. KÍNH VẬT (ĐẦU ỐNG KÍNH BÊN TRÁI) ================= -->
+              <g transform="translate(90, 137) rotate(-17)">
+                <rect x="-14" y="-29" width="24" height="58" rx="4" fill="url(#knobBlack)" stroke="#090d16" stroke-width="1.2" />
+                <ellipse cx="-14" cy="0" rx="13" ry="29" fill="#1e293b" stroke="#090d16" stroke-width="1.5" />
+                <ellipse cx="-15" cy="0" rx="10" ry="24" fill="url(#objectiveLens)" />
+                <!-- Ánh phản chiếu xanh nhẹ trên thấu kính -->
+                <path d="M -18 -14 A 8 18 0 0 1 -18 14" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.35" />
+              </g>
+
+              <!-- ================= 5. KÍNH MẮT (THỊ KÍNH BÊN PHẢI) ================= -->
+              <g transform="translate(318, 82) rotate(-18)">
+                <rect x="0" y="-13" width="12" height="26" rx="2" fill="#334155" stroke="#0f172a" stroke-width="1" />
+                <rect x="9" y="-15" width="7" height="30" rx="2" fill="#0f172a" />
+              </g>
+
+              <!-- Núm khóa / bù nghiêng nhỏ bên hông -->
+              <g transform="translate(226, 126) rotate(-25)">
+                <ellipse cx="0" cy="0" rx="11" ry="9" fill="url(#knobBlack)" />
+                <ellipse cx="3" cy="2" rx="9" ry="7" fill="#1e293b" stroke="#475569" stroke-width="1" />
+              </g>
+
+              <!-- ================= 4. BỌT THỦY TRÒN ================= -->
+              <g transform="translate(234, 152)">
+                <ellipse cx="0" cy="3" rx="15" ry="7.5" fill="#1e293b" stroke="#0f172a" stroke-width="1" />
+                <ellipse cx="0" cy="0" rx="13" ry="6" fill="#e0f2fe" stroke="#334155" stroke-width="1.5" />
+                <!-- Vòng định tâm & bọt khí -->
+                <ellipse cx="0" cy="0" rx="5.5" ry="2.6" fill="none" stroke="#0f172a" stroke-width="1" />
+                <ellipse cx="-1" cy="-0.5" rx="3.2" ry="1.5" fill="#7dd3fc" opacity="0.8" />
+                <!-- 3 vít chỉnh bọt thủy -->
+                <circle cx="-15" cy="6" r="1.8" fill="#475569" />
+                <circle cx="15" cy="4" r="1.8" fill="#475569" />
+              </g>
+
+              <!-- ================= 3. ỐC VI ĐỘNG NGANG ================= -->
+              <g transform="translate(216, 182)">
+                <!-- Cổ trục trắng -->
+                <path d="M -22 -14 L -4 -8 L -8 10 L -26 4 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+                <!-- Thân núm đen -->
+                <ellipse cx="2" cy="2" rx="16" ry="17" fill="url(#knobBlack)" stroke="#090d16" stroke-width="1.2" />
+                <ellipse cx="6" cy="4" rx="13" ry="14" fill="#1e293b" stroke="#475569" stroke-width="1.2" />
+                <!-- Khía dọc núm vi động -->
+                <line x1="2" y1="-9" x2="12" y2="-6" stroke="#64748b" stroke-width="1.4" />
+                <line x1="-2" y1="-2" x2="14" y2="2" stroke="#64748b" stroke-width="1.4" />
+                <line x1="-2" y1="6" x2="13" y2="10" stroke="#64748b" stroke-width="1.4" />
+              </g>
+            </g>
+
+            <!-- ================= ĐƯỜNG CHỈ DẪN VÀ SỐ CHÚ THÍCH 1 ĐẾN 8 (GIỐNG ẢNH MẪU) ================= -->
+            <g stroke="#1e293b" stroke-width="1.15" fill="none">
+              <!-- 1. Đế máy -->
+              <line x1="282" y1="256" x2="365" y2="256" />
+              <!-- 2. Ốc cân bằng máy -->
+              <line x1="288" y1="220" x2="365" y2="220" />
+              <!-- 3. Ốc vi động ngang -->
+              <line x1="234" y1="184" x2="365" y2="184" />
+              <!-- 4. Bọt thủy tròn -->
+              <line x1="251" y1="152" x2="365" y2="152" />
+              <!-- 5. Kính mắt -->
+              <line x1="335" y1="81" x2="365" y2="81" />
+              <!-- 6. Kính vật -->
+              <line x1="82" y1="108" x2="66" y2="75" />
+              <!-- 7. Ốc điều quang -->
+              <line x1="126" y1="76" x2="112" y2="48" />
+              <!-- 8. Khe ngắm sơ bộ -->
+              <line x1="284" y1="45" x2="365" y2="45" />
+            </g>
+
+            <!-- Nhãn số 1 -> 8 kiểu Times New Roman / Serif rõ nét như tài liệu gốc -->
+            <g font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#0f172a">
+              <text x="372" y="261">1</text>
+              <text x="372" y="225">2</text>
+              <text x="372" y="189">3</text>
+              <text x="372" y="157">4</text>
+              <text x="372" y="86">5</text>
+              <text x="56" y="70">6</text>
+              <text x="102" y="43">7</text>
+              <text x="372" y="50">8</text>
+            </g>
+          </svg>
+        </div>
+        <span class="text-xs text-slate-500 mt-1.5 italic">Sơ đồ cấu tạo máy thủy bình Nikon AX-2s</span>
+      </div>`;
+    }
+
+    /**
+     * Helper tạo màn hình LCD máy kinh vĩ điện tử Nikon
+     */
+    function renderNikonLCD(vaText, haText, label = '') {
+      return `
+      <div class="flex flex-col items-center">
+        ${label ? `<span class="text-[11px] font-semibold text-slate-600 mb-1">${label}</span>` : ''}
+        <svg viewBox="0 0 260 112" class="w-full max-w-[230px] rounded-xl shadow-xs border border-teal-700">
+          <!-- Vỏ máy màu xanh ngọc Nikon -->
+          <rect width="260" height="112" rx="10" fill="#0d9488" />
+          <!-- Khung tối màn hình -->
+          <rect x="14" y="10" width="232" height="92" rx="6" fill="#1e293b" />
+          <text x="24" y="23" font-size="10" font-weight="800" font-style="italic" fill="#cbd5e1" font-family="sans-serif">Nikon</text>
+          <!-- Icon pin -->
+          <rect x="210" y="14" width="22" height="9" rx="1.5" fill="none" stroke="#cbd5e1" stroke-width="1.2" />
+          <rect x="212" y="16" width="14" height="5" fill="#cbd5e1" />
+          <!-- Màn hình LCD xám sáng -->
+          <rect x="22" y="27" width="216" height="46" rx="4" fill="#e2e8f0" />
+          <text x="30" y="46" font-size="14" font-weight="700" fill="#0f172a" font-family="JetBrains Mono, monospace">VA: ${vaText}</text>
+          <text x="30" y="66" font-size="14" font-weight="700" fill="#0f172a" font-family="JetBrains Mono, monospace">HA: ${haText}</text>
+          <!-- 5 nút bấm dưới màn hình -->
+          <g fill="#f8fafc" stroke="#64748b" stroke-width="1">
+            <rect x="28" y="84" width="26" height="11" rx="4" />
+            <rect x="69" y="84" width="26" height="11" rx="4" />
+            <rect x="110" y="84" width="26" height="11" rx="4" />
+            <rect x="151" y="84" width="26" height="11" rx="4" />
+            <rect x="192" y="84" width="26" height="11" rx="4" />
+          </g>
+          <g font-size="7" font-weight="700" fill="#94a3b8" text-anchor="middle" font-family="sans-serif">
+            <text x="41" y="81">☀</text>
+            <text x="82" y="81">%/VA</text>
+            <text x="123" y="81">R/L</text>
+            <text x="164" y="81">HOLD</text>
+            <text x="205" y="81">RESET</text>
+          </g>
+        </svg>
+      </div>`;
+    }
+
+    /**
+     * 6. Bảng 4 màn hình LCD Nikon cho Đề 3 - Câu 2 (Đo góc bằng AOC thuận kính & đảo kính)
+     */
+    function svgDe3Cau2_4LCD() {
+      return `
+      <div class="my-3 overflow-x-auto">
+        <table class="w-full max-w-2xl mx-auto border-collapse border border-slate-300 bg-white text-xs sm:text-sm rounded-xl overflow-hidden">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800">
+              <th class="border border-slate-300 px-3 py-2 text-center">Vị trí bàn độ</th>
+              <th class="border border-slate-300 px-3 py-2 text-center">Hướng ngắm OA (a)</th>
+              <th class="border border-slate-300 px-3 py-2 text-center">Hướng ngắm OC (c)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-slate-300 px-3 py-2 font-bold text-center bg-slate-50">Đo thuận kính</td>
+              <td class="border border-slate-300 p-2">${renderNikonLCD("95°22'40\"", "85°17'30\"")}</td>
+              <td class="border border-slate-300 p-2">${renderNikonLCD("94°18'40\"", "138°45'50\"")}</td>
+            </tr>
+            <tr>
+              <td class="border border-slate-300 px-3 py-2 font-bold text-center bg-slate-50">Đo đảo kính</td>
+              <td class="border border-slate-300 p-2">${renderNikonLCD("264°37'30\"", "265°17'00\"")}</td>
+              <td class="border border-slate-300 p-2">${renderNikonLCD("165°41'10\"", "318°45'30\"")}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>`;
+    }
+
+    /**
+     * 7. Màn hình LCD Nikon + Ống kính đọc mia chữ E cho Đề 3 - Câu 5
+     * VA = 95°22'40", HA = 85°17'30"; Mia: t = 1690, g = 1635, d = 1580
+     */
+    function svgDe3Cau5_LCD_Mia() {
+      return `
+      <div class="my-3 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center max-w-2xl mx-auto bg-slate-50 p-3 rounded-xl border border-slate-200">
+        <div>
+          ${renderNikonLCD("95°22'40\"", "85°17'30\"", "Màn hình bàn độ máy kinh vĩ")}
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="text-[11px] font-semibold text-slate-600 mb-1">Ống kính đọc mia (t = 1690; g = 1635; d = 1580)</span>
+          <svg viewBox="0 0 260 260" class="w-48 h-48 rounded-full border-4 border-slate-700 bg-slate-500 shadow-sm">
+            <defs>
+              <clipPath id="lensClipDe3C5">
+                <circle cx="130" cy="130" r="118" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#lensClipDe3C5)">
+              <circle cx="130" cy="130" r="118" fill="#e2e8f0" />
+              <rect x="110" y="5" width="40" height="250" fill="#ffffff" stroke="#0f172a" stroke-width="1.6" />
+              <line x1="130" y1="5" x2="130" y2="255" stroke="#0f172a" stroke-width="1" />
+
+              <!-- Tỷ lệ: 10mm = 8px. Mốc 1600mm tại y = 158 -->
+              <!-- Chữ E trên 17 (1700-1750) -->
+              <rect x="111" y="46" width="18" height="7" fill="#dc2626" />
+              <rect x="111" y="62" width="18" height="7" fill="#dc2626" />
+              <rect x="111" y="71" width="18" height="7" fill="#dc2626" />
+              <rect x="111" y="46" width="6" height="32" fill="#dc2626" />
+              <text x="132" y="75" font-size="14" font-weight="800" fill="#dc2626">17</text>
+              <!-- Vạch 1650-1700 -->
+              <rect x="111" y="86" width="14" height="7" fill="#dc2626" />
+              <rect x="111" y="102" width="14" height="7" fill="#dc2626" />
+
+              <!-- Chữ E 1600-1650 -->
+              <rect x="111" y="118" width="18" height="7" fill="#dc2626" />
+              <rect x="111" y="134" width="18" height="7" fill="#dc2626" />
+              <rect x="111" y="150" width="18" height="7" fill="#dc2626" />
+              <rect x="111" y="118" width="6" height="39" fill="#dc2626" />
+              <text x="132" y="185" font-size="14" font-weight="800" fill="#dc2626">16</text>
+
+              <!-- Vạch 1550-1600 -->
+              <rect x="111" y="166" width="14" height="7" fill="#dc2626" />
+              <rect x="111" y="182" width="14" height="7" fill="#dc2626" />
+
+              <!-- Chữ E 1500-1550 -->
+              <rect x="111" y="198" width="18" height="7" fill="#dc2626" />
+              <rect x="111" y="214" width="18" height="7" fill="#dc2626" />
+              <rect x="111" y="230" width="18" height="7" fill="#dc2626" />
+              <rect x="111" y="198" width="6" height="39" fill="#dc2626" />
+
+              <!-- Dây chữ thập -->
+              <line x1="130" y1="12" x2="130" y2="248" stroke="#0f172a" stroke-width="1.2" />
+              <!-- Dây trên t = 1690mm (y = 158 - 9*8 = 86) -->
+              <line x1="95" y1="86" x2="165" y2="86" stroke="#0f172a" stroke-width="1.6" />
+              <!-- Dây giữa g = 1635mm (y = 158 - 3.5*8 = 130) -->
+              <line x1="15" y1="130" x2="245" y2="130" stroke="#0f172a" stroke-width="1.8" />
+              <!-- Dây dưới d = 1580mm (y = 158 + 2*8 = 174) -->
+              <line x1="95" y1="174" x2="165" y2="174" stroke="#0f172a" stroke-width="1.6" />
+            </g>
+          </svg>
+        </div>
+      </div>`;
+    }
+
+    /**
+     * 8. Ống kính đọc mia chữ E cho Đề 3 - Câu 6 (t = 1205, g = 1091, d = 0996)
+     */
+    function svgDe3Cau6_Mia() {
+      return `
+      <div class="my-3 flex flex-col items-center">
+        <svg viewBox="0 0 300 300" class="w-56 h-56 sm:w-64 sm:h-64 rounded-full border-4 border-slate-700 bg-slate-500 shadow-md">
+          <defs>
+            <clipPath id="lensClipDe3C6">
+              <circle cx="150" cy="150" r="134" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#lensClipDe3C6)">
+            <circle cx="150" cy="150" r="134" fill="#e0f2fe" />
+            <rect x="130" y="10" width="40" height="280" fill="#ffffff" stroke="#0f172a" stroke-width="1.6" />
+            <line x1="150" y1="10" x2="150" y2="290" stroke="#0f172a" stroke-width="1.1" />
+
+            <!-- Tỷ lệ: 10mm = 8px. Mốc 1100mm tại y = 142 -->
+            <!-- Vạch 1200-1250 -->
+            <rect x="150" y="30" width="14" height="7" fill="#dc2626" />
+            <rect x="150" y="46" width="14" height="7" fill="#dc2626" />
+            <text x="133" y="58" font-size="13" font-weight="800" fill="#dc2626">12</text>
+
+            <!-- Chữ E đỏ 1100-1150 -->
+            <rect x="132" y="102" width="18" height="7" fill="#dc2626" />
+            <rect x="132" y="118" width="18" height="7" fill="#dc2626" />
+            <rect x="132" y="134" width="18" height="7" fill="#dc2626" />
+            <rect x="132" y="102" width="6" height="39" fill="#dc2626" />
+            <text x="152" y="134" font-size="13" font-weight="800" fill="#dc2626">11</text>
+
+            <!-- Chữ E đỏ 1000-1050 (ngược chiều bên phải) -->
+            <rect x="150" y="150" width="18" height="7" fill="#dc2626" />
+            <rect x="150" y="166" width="18" height="7" fill="#dc2626" />
+            <rect x="150" y="182" width="18" height="7" fill="#dc2626" />
+            <rect x="162" y="150" width="6" height="39" fill="#dc2626" />
+            <text x="133" y="210" font-size="13" font-weight="800" fill="#dc2626">10</text>
+
+            <!-- Chữ E đen 0900-0950 -->
+            <rect x="132" y="230" width="18" height="7" fill="#0f172a" />
+            <rect x="132" y="246" width="18" height="7" fill="#0f172a" />
+            <rect x="132" y="262" width="18" height="7" fill="#0f172a" />
+            <rect x="132" y="230" width="6" height="39" fill="#0f172a" />
+            <text x="152" y="262" font-size="13" font-weight="800" fill="#0f172a">09</text>
+
+            <!-- Dây chữ thập -->
+            <line x1="150" y1="16" x2="150" y2="284" stroke="#0f172a" stroke-width="1.2" />
+            <!-- Dây trên t = 1205mm (y = 142 - 10.5*8 = 58) -->
+            <line x1="108" y1="58" x2="192" y2="58" stroke="#0f172a" stroke-width="1.6" />
+            <!-- Dây giữa g = 1091mm (y = 142 + 0.9*8 = 149) -->
+            <line x1="20" y1="149" x2="280" y2="149" stroke="#0f172a" stroke-width="1.9" />
+            <!-- Dây dưới d = 0996mm (y = 222 + 0.4*8 = 225) -->
+            <line x1="108" y1="225" x2="192" y2="225" stroke="#0f172a" stroke-width="1.6" />
+          </g>
+        </svg>
+        <span class="text-xs text-slate-500 mt-1.5 italic">Hình ảnh đọc mia chữ E (vạch 09, 10, 11, 12 dm)</span>
+      </div>`;
+    }
+
+    // =========================================================================
+    // CƠ SỞ DỮ LIỆU ĐẦY ĐỦ 3 ĐỀ THI (ĐỀ 1: 30 CÂU, ĐỀ 2: 22 CÂU, ĐỀ 3: 30 CÂU)
+    // =========================================================================
+    const EXAMS_DATA = {
+      1: {
+        id: 1,
+        title: "ĐỀ THI TRẮC NGHIỆM TRẮC ĐỊA – ĐỀ 1",
+        suggestedMinutes: 50,
+        questions: [
+          {
+            num: 1,
+            text: "Lưới khống chế mặt bằng là:",
+            options: [
+              "A. là lưới khống chế tọa độ thống nhất trong toàn quốc phục vụ đo vẽ bản đồ địa hình, địa chính, nghiên cứu khoa học",
+              "B. là tập hợp các điểm khống chế ở ngoài thực địa có tọa độ (X,Y) được xác định với độ chính xác cao, được dùng làm cơ sở để xác định vị trí của các điểm cần đo.",
+              "C. là tập hợp các điểm khống chế ở ngoài thực địa, có cao độ (H) được xác định với độ chính xác cao, được dùng làm cơ sở để xác định cao độ của các điểm cần đo.",
+              "D. là lưới khống chế độ cao được phát triển từ lưới độ cao quốc gia, lưới độ cao kỹ thuật nhằm phục vụ cho việc lập lưới khống chế đo vẽ và đo đạc chi tiết địa hình."
+            ],
+            correct: 1,
+            ref: "Chương 5 – Mục 5.1.2. Lưới khống chế tọa độ (mặt bằng), trang 59.",
+            explanation: "Theo định nghĩa trong giáo trình: Lưới khống chế tọa độ (còn gọi là lưới khống chế mặt bằng) là tập hợp các điểm khống chế ở ngoài thực địa có tọa độ (X,Y) được xác định với độ chính xác cao, được dùng làm cơ sở để xác định vị trí của các điểm cần đo.\n• Phương án A là định nghĩa của riêng 'Lưới tọa độ quốc gia'; phương án C là định nghĩa của 'Lưới khống chế độ cao'; phương án D là định nghĩa của 'Lưới độ cao kỹ thuật (cơ sở)'."
+          },
+          {
+            num: 2,
+            text: "Trong bình sai đường chuyền kinh vỹ, số hiệu chỉnh số gia tọa độ được tính theo nguyên tắc phân phối sai số khép và:",
+            options: [
+              "A. tỷ lệ thuận với số gia tọa độ",
+              "B. tỷ lệ thuận với tọa độ điểm",
+              "C. phân phối đều cho các góc",
+              "D. tỷ lệ thuận với độ dài cạnh"
+            ],
+            correct: 3,
+            ref: "Chương 5 – Mục 5.3 (Bước 7, trang 64) và Mục 5.4 (Bước 7, trang 70).",
+            explanation: "Trong bình sai gần đúng đường chuyền kinh vĩ, số hiệu chỉnh số gia tọa độ được tính theo công thức:\n• V_Δx(i,i+1) = −(fx / L) · S(i,i+1)\n• V_Δy(i,i+1) = −(fy / L) · S(i,i+1)\nNhư vậy, số hiệu chỉnh số gia tọa độ mang dấu ngược với sai số khép và tỷ lệ thuận với độ dài cạnh S tương ứng."
+          },
+          {
+            num: 3,
+            text: "Đường đồng mức là:",
+            options: [
+              "A. gồm hình dáng bên ngoài của mặt đất như cao, thấp, lồi, lõm, dốc, bằng phẳng. Người ta dùng đường đồng mức để biểu diễn những yếu tố ấy của địa hình.",
+              "B. là giao tuyến giữa mặt đất tự nhiên với các mặt phẳng song song với mặt thủy chuẩn ở những độ cao khác nhau.",
+              "C. là hình chiếu thu nhỏ của một khu vực mặt đất lên mặt phẳng ngang theo một phương pháp chiếu nào đó có kể đến ảnh hưởng độ cong trái đất.",
+              "D. là hình chiếu thu nhỏ của mặt cắt đứng mặt đất theo một hướng nào đó."
+            ],
+            correct: 1,
+            ref: "Chương 6 – Mục 6.1.3. Biểu diễn địa hình bằng đường đồng mức, trang 88.",
+            explanation: "Đường đồng mức là giao tuyến giữa mặt đất tự nhiên với mặt phẳng song song với mặt thủy chuẩn (ở các độ cao khác nhau). Các điểm nằm trên cùng một đường đồng mức đều có độ cao bằng nhau."
+          },
+          {
+            num: 4,
+            text: "Khi đo điểm chi tiết bằng phương pháp toàn đạc dùng máy kinh vỹ cần xác định các thông số:",
+            options: [
+              "A. góc đứng, góc bằng, số đọc mia chỉ giữa",
+              "B. số đọc mia chỉ trên, giữa, dưới",
+              "C. góc đứng, góc bằng, số đọc mia chỉ trên, giữa, dưới và chiều cao máy",
+              "D. số đọc mia chỉ trên, giữa, dưới, góc đứng, góc bằng"
+            ],
+            correct: 2,
+            ref: "Chương 6 – Mục 6.2.2. Các bước thực hiện đo chi tiết, trang 91.",
+            explanation: "Để tính được khoảng cách D = K·n·cos²V và chênh cao h = ½·K·n·sin(2V) + i − g ở bước nội nghiệp, ngoài thực địa bắt buộc phải đo: chiều cao máy (i), số đọc mia 3 dây (chỉ trên, chỉ giữa, chỉ dưới), góc bằng (HZ) và góc đứng (HV)."
+          },
+          {
+            num: 5,
+            text: "Trong đo đạc bố trí các yếu tố của đường cong tròn thì chiều dài của đoạn tiếp đầu và tiếp cuối là:",
+            options: [
+              "A. R.tan(α/2), trong đó R là bán kính cong, θ là góc ngoặt của hướng tuyến.",
+              "B. R. α/2, trong đó R là bán kính cong, α là góc ngoặt của hướng tuyến.",
+              "C. R.sinα , trong đó R là bán kính cong, α là góc ngoặt của hướng tuyến.",
+              "D. R - R.cosα , trong đó R là bán kính cong, α là góc ở tâm đường tròn chắn cung tròn."
+            ],
+            correct: 0,
+            ref: "Chương 7 – Mục 7.3.1. Các yếu tố của đường cong tròn, trang 106–107.",
+            explanation: "Độ dài đoạn tiếp tuyến (tiếp đầu TĐ và tiếp cuối TC) của đường cong tròn bán kính R, góc ngoặt α là: T = TĐ = TC = R · tan(α / 2)."
+          },
+          {
+            num: 6,
+            text: "Nhìn vào ống kính máy thủy bình với dây chữ thập như hình vẽ. Chỉ số đọc mia theo chỉ trên, chỉ giữa và chỉ dưới lần lượt là:",
+            extraHtml: svgMiaChuE_1501(),
+            options: [
+              "A. 1501; 1422; 1345",
+              "B. 1401; 1321; 1300",
+              "C. 1490; 1422; 1300",
+              "D. 1400; 1322; 1300"
+            ],
+            correct: 0,
+            ref: "Chương 3 – Mục 3.3.2 (Hình 3.10, trang 47) & Chương 4 – Mục 4.2.2. Mia thủy chuẩn, trang 50–51.",
+            explanation: "• Dây chỉ trên nằm ngay trên vạch chân chữ E số 15 (1500 mm) một chút → t = 1501 mm.\n• Dây chỉ giữa nằm trên vạch 1400 mm hai vạch nhỏ (20 mm) cộng 2 mm → g = 1422 mm.\n• Dây chỉ dưới nằm trên vạch 1300 mm bốn vạch rưỡi (45 mm) → d = 1345 mm.\n• Kiểm tra: (1501 + 1345)/2 = 1423 mm, lệch với g = 1422 mm đúng 1 mm (đạt chuẩn)."
+          },
+          {
+            num: 7,
+            text: "(0,5 điểm) Bài toán thuận: Cho tọa độ điểm A (XA= 878,228m; YA=971,956m); khoảng cách AB là SAB=383,473m; góc định hướng cạnh AB là αAB =113°54’25”. Tọa độ của điểm B bằng:",
+            options: [
+              "A. XB= 509,921m; YB=1951,261m",
+              "B. XB= 1963,203m; YB=1522,625m",
+              "C. XB= 722,825m; YB=1322,529m",
+              "D. XB= 572,799m; YB=1047,700m"
+            ],
+            correct: 2,
+            ref: "Chương 1 – Mục 1.4.1. Bài toán thuận, trang 5–6.",
+            explanation: "1. Tính số gia tọa độ:\n• Δx_AB = S_AB · cos(α_AB) = 383,473 · cos(113°54'25\") = −155,403 m\n• Δy_AB = S_AB · sin(α_AB) = 383,473 · sin(113°54'25\") = +350,573 m\n2. Tính tọa độ điểm B:\n• X_B = 878,228 − 155,403 = 722,825 m\n• Y_B = 971,956 + 350,573 = 1322,529 m"
+          },
+          {
+            num: 8,
+            text: "(0,3 điểm) Bài toán tính chuyền góc định hướng: Cho đường chuyền A-B-C, góc định hướng cạnh AB là αAB =70°05’05”; góc bằng ABC là β =153°18’49’’ (β nằm bên phải hướng đo). Góc định hướng của cạnh BC là:",
+            options: [
+              "A. 90°25'34\"",
+              "B. 96°46'15\"",
+              "C. 73°49'51\"",
+              "D. 45°01'22\""
+            ],
+            correct: 1,
+            ref: "Chương 1 – Mục 1.4.3. Bài toán tính chuyền góc định hướng (Trường hợp 2: góc bằng nằm bên phải tuyến), trang 9–10.",
+            explanation: "Vì góc bằng β nằm bên phải hướng đo A → B → C:\n• α_BC = α_AB − β_ph + 180° = 70°05'05\" − 153°18'49\" + 180° = 96°46'16\" (Đáp án trắc nghiệm ghi 96°46'15\")."
+          },
+          {
+            num: 9,
+            text: "Cho sơ đồ đường chuyền A-B-M như hình vẽ. Tọa độ điểm A (XA= 350,035m; YA=71,008m); tọa độ điểm B (XB= 544,362m; YB=270,900m); góc β =125°51’21’’ (bên trái); độ dài đoạn BM=189,656m. Tọa độ của điểm M là:",
+            extraHtml: svgDuongChuyenABM(),
+            options: [
+              "A. XM= 143,631m; YM=-34,255m",
+              "B. XM= 732,015m; YM= 243,407m",
+              "C. XM= 106,233m; YM=407,111m",
+              "D. XM= 239,540m; YM=-295,228m"
+            ],
+            correct: 1,
+            ref: "Chương 1 – Mục 1.4 (Ví dụ 1.5 tổng hợp), trang 11.",
+            explanation: "1. Bài toán nghịch đoạn AB: Δx_AB = +194,327 m; Δy_AB = +199,892 m ⇒ r_AB = arctan(199,892/194,327) = 45°48'32\" ⇒ α_AB = 45°48'32\".\n2. Chuyền góc định hướng (góc trái): α_BM = α_AB + β_tr − 180° = 45°48'32\" + 125°51'21\" − 180° = −8°20'07\" (+360°) = 351°39'53\".\n3. Bài toán thuận đoạn BM: Δx_BM = 189,656·cos(351°39'53\") = +187,653 m; Δy_BM = 189,656·sin(351°39'53\") = −27,493 m.\n⇒ X_M = 544,362 + 187,653 = 732,015 m; Y_M = 270,900 − 27,493 = 243,407 m."
+          },
+          {
+            num: 10,
+            text: "Dùng máy kinh vỹ để đo góc bằng tại đỉnh II của đường chuyền I-II-III theo 2 vị trí bàn độ (thuận kính và đảo kính), kết quả đọc số thể hiện như sau:",
+            extraHtml: `
+              <div class="my-3 overflow-x-auto">
+                <table class="w-full max-w-xl mx-auto border-collapse border border-slate-300 text-xs sm:text-sm text-center bg-white">
+                  <thead>
+                    <tr class="bg-slate-100 font-bold text-slate-800">
+                      <th rowspan="2" class="border border-slate-300 px-2 py-1.5">Trạm đo</th>
+                      <th rowspan="2" class="border border-slate-300 px-2 py-1.5">Điểm đo</th>
+                      <th rowspan="2" class="border border-slate-300 px-2 py-1.5">Vị trí bàn độ</th>
+                      <th colspan="3" class="border border-slate-300 px-2 py-1.5">Trị số đọc nửa vòng đo</th>
+                    </tr>
+                    <tr class="bg-slate-50 font-semibold text-slate-700">
+                      <th class="border border-slate-300 px-2 py-1">độ</th>
+                      <th class="border border-slate-300 px-2 py-1">phút</th>
+                      <th class="border border-slate-300 px-2 py-1">giây</th>
+                    </tr>
+                  </thead>
+                  <tbody class="font-mono-tech">
+                    <tr>
+                      <td rowspan="4" class="border border-slate-300 font-bold">II</td>
+                      <td class="border border-slate-300">I</td>
+                      <td rowspan="2" class="border border-slate-300 font-sans">Thuận kính</td>
+                      <td class="border border-slate-300">31</td>
+                      <td class="border border-slate-300">28</td>
+                      <td class="border border-slate-300">42</td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-300">III</td>
+                      <td class="border border-slate-300">99</td>
+                      <td class="border border-slate-300">31</td>
+                      <td class="border border-slate-300">58</td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-300">III</td>
+                      <td rowspan="2" class="border border-slate-300 font-sans">Đảo kính</td>
+                      <td class="border border-slate-300">279</td>
+                      <td class="border border-slate-300">31</td>
+                      <td class="border border-slate-300">62</td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-300">I</td>
+                      <td class="border border-slate-300">211</td>
+                      <td class="border border-slate-300">28</td>
+                      <td class="border border-slate-300">43</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>`,
+            options: [
+              "A. β =43°17'07\"",
+              "B. β =98°03'16\"",
+              "C. β =68°03'18\"",
+              "D. β =24°24'13\""
+            ],
+            correct: 2,
+            ref: "Chương 2 – Mục 2.3.1. Phương pháp đo đơn giản (đo cung), trang 28–30.",
+            explanation: "• Nửa lần đo thuận kính: β₁ = 99°31'58\" − 31°28'42\" = 68°03'16\".\n• Nửa lần đo đảo kính (279°31'62\" = 279°32'02\"): β₂ = 279°32'02\" − 211°28'43\" = 68°03'19\".\n• Giá trị trung bình: β = (68°03'16\" + 68°03'19\") / 2 = 68°03'17,5\" ≈ 68°03'18\"."
+          },
+          {
+            num: 11,
+            text: "Máy thủy bình đặt tại M, ngắm mia dựng tại đỉnh I, chỉ số đọc dây trên là t=2791, chỉ số đọc dây dưới là d=2543, hằng số máy K=100. Khoảng cách từ máy tới điểm đặt mia là:",
+            options: [
+              "A. 48,7m",
+              "B. 2667mm",
+              "C. 28,4m",
+              "D. 24,8m"
+            ],
+            correct: 3,
+            ref: "Chương 3 – Mục 3.3.2 (trang 46–47) & Chương 4 – Mục 4.3.2 (trang 54).",
+            explanation: "Tia ngắm nằm ngang (máy thủy bình): D = K · (t − d) = 100 · (2791 − 2543) = 100 · 248 = 24800 mm = 24,8 m."
+          },
+          {
+            num: 12,
+            text: "Máy thủy bình đặt tại M để đo chênh cao giữa 2 điểm A và B, ngắm mia dựng tại A, chỉ số đọc dây giữa là S=2519, quay máy ngắm mia tại B chỉ số đọc dây giữa là T=3943. Cao độ điểm A là HA = 3,158m. Cao độ tại điểm B là:",
+            options: [
+              "A. 1,424m",
+              "B. -1,424m",
+              "C. -1420,84m",
+              "D. 1,734m"
+            ],
+            correct: 3,
+            ref: "Chương 4 – Mục 4.3.2.a. Đo cao hình học từ giữa, trang 52–53.",
+            explanation: "Đổi sang mét: S = 2,519 m; T = 3,943 m.\n• Chênh cao: h_AB = S − T = 2,519 − 3,943 = −1,424 m.\n• Cao độ điểm B: H_B = H_A + h_AB = 3,158 − 1,424 = 1,734 m."
+          },
+          {
+            num: 13,
+            text: "Máy thủy bình đặt tại M để đo cao tỏa, điểm mốc là A có cao độ HA=2,560m; ngắm mia dựng tại A, chỉ số đọc dây giữa là S=1530, quay máy đọc tỏa các mia tại điểm B, C đọc được số đọc dây giữa là T1=3351 và T2=3934. Cao độ tại các điểm B và C là:",
+            options: [
+              "A. H1=2,903m; H2=3,606m",
+              "B. H1=0,739m; H2=0,156m",
+              "C. H1=2903,736m; H2=1530,926m",
+              "D. H1=1529,209m; H2=1528,626m"
+            ],
+            correct: 1,
+            ref: "Chương 4 – Mục 4.3.2.c. Phương pháp đo cao tỏa (Ví dụ 4.1), trang 54–55.",
+            explanation: "• Cao độ đường ngắm: H_n = H_A + S = 2,560 + 1,530 = 4,090 m.\n• Cao độ B: H₁ = H_n − T₁ = 4,090 − 3,351 = 0,739 m.\n• Cao độ C: H₂ = H_n − T₂ = 4,090 − 3,934 = 0,156 m."
+          },
+          {
+            num: 14,
+            text: "Bố trí 2 trạm đo bằng máy thủy bình để đo chênh cao giữa 2 điểm A và B nằm xa nhau; tại trạm đo thứ nhất số đọc chỉ giữa lần lượt là: S1 = 2258, T1=1783; tại trạm máy thứ 2 số đọc chỉ giữa lần lượt là S2=1530, T2=3934. Cao độ tại điểm A là HA = 4,322m. Cao độ tại B là:",
+            options: [
+              "A. 2,548m",
+              "B. 2,736m",
+              "C. 2,393m",
+              "D. -1924,678m"
+            ],
+            correct: 2,
+            ref: "Chương 4 – Mục 4.3.2.b. Đo cao hình học nhiều trạm máy, trang 53.",
+            explanation: "• Tổng chênh cao: h_AB = (S₁ + S₂) − (T₁ + T₂) = (2,258 + 1,530) − (1,783 + 3,934) = 3,788 − 5,717 = −1,929 m.\n• Cao độ điểm B: H_B = H_A + h_AB = 4,322 − 1,929 = 2,393 m."
+          },
+          {
+            num: 15,
+            text: "Cho lưới đường chuyền độ cao hở, A-B-C. Biết điểm A có cao độ HA = 3,334 m; điểm C có cao độ HC = 4,791 m; chênh cao h1 = 1791mm; h2= -343mm. Độ dài AB là S1=40,160m; độ dài BC là S2=34,313m; Sai số khép độ cao cho phép là [fh] = ±50√L (mm). Hãy bình sai và chọn lựa phương án cao độ điểm B là HB trong các phương án dưới đây:",
+            options: [
+              "A. 5,13m",
+              "B. 8,07m",
+              "C. 1,01m",
+              "D. 12,06m"
+            ],
+            correct: 0,
+            ref: "Chương 5 – Mục 5.6.1. Bình sai lưới độ cao kỹ thuật – Đường chuyền hở (Ví dụ 5.3), trang 82–84.",
+            explanation: "• ∑h_lt = H_C − H_A = 4,791 − 3,334 = +1,457 m = +1457 mm; ∑h_đo = 1791 − 343 = +1448 mm.\n• Sai số khép: f_h = 1448 − 1457 = −9 mm; L = 40,160 + 34,313 = 74,473 m = 0,074473 km.\n• [f_h] = ±50√0,074473 = ±13,6 mm (Đạt).\n• Số hiệu chỉnh đoạn AB: V_h1 = −(−9 / 74,473) · 40,160 = +4,85 mm ≈ +5 mm.\n• h'₁ = 1791 + 5 = 1796 mm = 1,796 m ⇒ H_B = 3,334 + 1,796 = 5,130 m ≈ 5,13 m."
+          },
+          {
+            num: 16,
+            text: "Dùng máy thủy bình để bố trí điểm B với cao độ thiết kế là HTK=3,457m; biết cao độ mốc A là HA=3,108m. Ngắm Mia dựng tại A có số đọc là S=2258; Tìm số đọc mia cần thiết để bố trí cao độ điểm B:",
+            options: [
+              "A. 2630",
+              "B. 7749",
+              "C. 9630",
+              "D. 1909"
+            ],
+            correct: 3,
+            ref: "Chương 7 – Mục 7.2.3. Bố trí độ cao (Ví dụ 7.1), trang 99–100.",
+            explanation: "• Cao độ đường ngắm: H_n = H_A + S = 3,108 + 2,258 = 5,366 m.\n• Số đọc mia cần thiết tại B: T = H_n − H_TK = 5,366 − 3,457 = 1,909 m = 1909 mm."
+          },
+          {
+            num: 17,
+            text: "Để chuyển cao độ lên tầng, ta sử dụng máy thủy bình, dùng mia kết hợp với thước thép. Cao độ tại A là HA=1,075m; Số đọc mia là s=1778; t = 1533; Số đọc thước là b=12586; a=522. Cao độ tại B là:",
+            extraHtml: svgChuyenCaoDoLenTang(),
+            options: [
+              "A. 13,384m",
+              "B. -10,744m",
+              "C. 12,064m",
+              "D. -11,234m"
+            ],
+            correct: 0,
+            ref: "Chương 7 – Mục 7.2.3 (Chuyển cao độ lên tầng, Ví dụ 7.2), trang 100–101.",
+            explanation: "Đổi sang mét: s = 1,778 m; t = 1,533 m; b = 12,586 m; a = 0,522 m.\n• Công thức: H_B = H_A + s + (b − a) − t\n• Thay số: H_B = 1,075 + 1,778 + (12,586 − 0,522) − 1,533 = 13,384 m."
+          },
+          {
+            num: 18,
+            groupHeader: "ÁP DỤNG TỪ CÂU 18 ĐẾN CÂU 21: Cho lưới đường chuyền dạng tam giác khép kín A-B-C-A, biết điểm A có tọa độ (XA = 1334,61m; YA = 161,45m); Góc định hướng cạnh AB là αAB = 85°34’11”, góc bằng tại các đỉnh βA = 70°40’06”; βB = 54°31’29”; βC = 54°47’49”, các cạnh AB = 40,595m; BC = 46,880m; CA = 40,433m.",
+            text: "Sai số khép góc fβ là:",
+            options: [
+              "A. 12\"",
+              "B. 21\"",
+              "C. -36\"",
+              "D. -30\""
+            ],
+            correct: 2,
+            ref: "Chương 5 – Mục 5.4. Bình sai đường chuyền kinh vĩ kín (Bước 1), trang 69.",
+            explanation: "• Tổng góc đo: ∑β_đo = 70°40'06\" + 54°31'29\" + 54°47'49\" = 179°59'24\".\n• Tổng góc lý thuyết (n = 3): ∑β_lt = (3 − 2)·180° = 180°00'00\".\n• Sai số khép góc: f_β = 179°59'24\" − 180°00'00\" = −36\"."
+          },
+          {
+            num: 19,
+            text: "Góc định hướng cạnh CA αCA là:",
+            options: [
+              "A. 336°14'29\"",
+              "B. 211°02'29\"",
+              "C. 308°34'28\"",
+              "D. 299°50'29\""
+            ],
+            correct: 0,
+            ref: "Chương 5 – Mục 5.4. Bình sai đường chuyền kinh vĩ kín (Bước 2–4, Ví dụ 5.2), trang 69 & 72.",
+            explanation: "• Số hiệu chỉnh mỗi góc: V_β = −(−36\") / 3 = +12\".\n• Góc sau hiệu chỉnh: β'_A = 70°40'18\"; β'_B = 54°31'41\"; β'_C = 54°48'01\".\n• α_BC = 85°34'11\" − 54°31'41\" + 180° = 211°02'30\".\n• α_CA = 211°02'30\" − 54°48'01\" + 180° = 336°14'29\"."
+          },
+          {
+            num: 20,
+            text: "Sai số khép tọa độ toàn phần fS là:",
+            options: [
+              "A. 0,103m",
+              "B. 0,026m",
+              "C. -0,024m",
+              "D. 0,000204"
+            ],
+            correct: 1,
+            ref: "Chương 5 – Mục 5.4. Bình sai đường chuyền kinh vĩ kín (Bước 5 & 6), trang 70.",
+            explanation: "• Δx_AB = +3,137 m; Δy_AB = +40,474 m\n• Δx_BC = −40,169 m; Δy_BC = −24,174 m\n• Δx_CA = +37,008 m; Δy_CA = −16,290 m\n• fx = ∑Δx = −0,024 m; fy = ∑Δy = +0,010 m.\n• f_S = √((−0,024)² + (0,010)²) = 0,026 m."
+          },
+          {
+            num: 21,
+            text: "Tọa độ điểm B là:",
+            options: [
+              "A. XB=1297,596m; YB=177,743m",
+              "B. XB=1330,610m; YB=161,450m",
+              "C. XB=-1837,158m; YB=-366,625m",
+              "D. XB=1337,754m; YB=201,921m"
+            ],
+            correct: 3,
+            ref: "Chương 5 – Mục 5.4. Bình sai đường chuyền kinh vĩ kín (Bước 7–9), trang 70.",
+            explanation: "• Tổng chiều dài: L = 40,595 + 46,880 + 40,433 = 127,908 m.\n• V_Δx_AB = −(−0,0243 / 127,908)·40,595 = +0,008 m; V_Δy_AB = −(+0,0097 / 127,908)·40,595 = −0,003 m.\n• Δx'_AB = 3,137 + 0,008 = +3,144 m; Δy'_AB = 40,474 − 0,003 = +40,471 m.\n• X_B = 1334,61 + 3,144 = 1337,754 m; Y_B = 161,45 + 40,471 = 201,921 m."
+          },
+          {
+            num: 22,
+            text: "Thiết bị được sử dụng để đo khoảng cách là:",
+            options: [
+              "A. Máy kinh vỹ, máy thủy bình và máy toàn đạc điện tử",
+              "B. Máy kinh vỹ",
+              "C. Máy thủy bình",
+              "D. Máy toàn đạc điện tử"
+            ],
+            correct: 0,
+            ref: "Chương 3 – Mục 3.1 (trang 37) & Mục 3.3 (trang 45).",
+            explanation: "Cả 3 loại máy đều đo được khoảng cách: máy thủy bình và máy kinh vĩ đo bằng phương pháp quang học (cặp chỉ lượng cự), còn máy toàn đạc điện tử đo bằng sóng điện tử (EDM)."
+          },
+          {
+            num: 23,
+            text: "Sử dụng máy thủy bình (tia ngắm nằm ngang) để đo chiều dài, công thức tính chiều dài đo là:",
+            options: [
+              "A. 2.K.n",
+              "B. K.n",
+              "C. K.n.CosV",
+              "D. K.n.CosV2"
+            ],
+            correct: 1,
+            ref: "Chương 3 – Mục 3.3.2. Trường hợp tia ngắm nằm ngang (V = 0), trang 46.",
+            explanation: "Khi tia ngắm nằm ngang (góc đứng V = 0°, hằng số cộng c = 0), khoảng cách ngang là: D = K · n (với n = t − d)."
+          },
+          {
+            num: 24,
+            text: "Bài toán tính chuyền góc định hướng: Cho đường chuyền A-B-C, góc định hướng cạnh AB là αAB =30°20’05”; góc bằng ABC là β =108°18’11’’ (β nằm bên trái hướng đo). Góc định hướng của cạnh BC là:",
+            options: [
+              "A. 300°25'34\"",
+              "B. 318°38'16\"",
+              "C. 366°46'15\"",
+              "D. 145°01'22\""
+            ],
+            correct: 1,
+            ref: "Chương 1 – Mục 1.4.3. Bài toán tính chuyền góc định hướng (Trường hợp 1: góc bằng nằm bên trái), trang 9–10.",
+            explanation: "Góc bằng nằm bên trái hướng đo:\n• α_BC = α_AB + β_tr − 180° = 30°20'05\" + 108°18'11\" − 180° = −41°21'44\".\n• Vì < 0° nên cộng thêm 360°: −41°21'44\" + 360° = 318°38'16\"."
+          },
+          {
+            num: 25,
+            text: "Máy thủy bình đặt tại M để đo cao tỏa, điểm mốc là A có cao độ HA=2,13m; ngắm mia dựng tại A, chỉ số đọc dây giữa là S=2165, quay máy đọc tỏa các mia tại điểm B, C đọc được số đọc dây giữa là T1=761 và T2=3183. Cao độ tại các điểm B và C là:",
+            options: [
+              "A. H1=3,534m; H2=4,268m",
+              "B. H1=0,739m; H2=0,156m",
+              "C. H1=4,244m; H2=1,330m",
+              "D. H1=3,534m; H2=1,112m"
+            ],
+            correct: 3,
+            ref: "Chương 4 – Mục 4.3.2.c. Phương pháp đo cao tỏa, trang 54–55.",
+            explanation: "• Cao độ đường ngắm: H_n = 2,13 + 2,165 = 4,295 m.\n• H₁ (tại B) = 4,295 − 0,761 = 3,534 m.\n• H₂ (tại C) = 4,295 − 3,183 = 1,112 m."
+          },
+          {
+            num: 26,
+            text: "Máy thủy bình đặt tại M để đo cao, điểm mốc là A có cao độ HA=3,066m; ngắm mia dựng tại A, chỉ số đọc dây giữa là S=2024, quay máy đọc tỏa các mia tại điểm B đọc được số đọc dây giữa là T=2473. Cao độ tại các điểm B là:",
+            options: [
+              "A. HB=2,617m",
+              "B. HB=2,671m",
+              "C. HB=2,248m",
+              "D. HB=3,594m"
+            ],
+            correct: 0,
+            ref: "Chương 4 – Mục 4.3.2.a & 4.3.2.c, trang 52–55.",
+            explanation: "• H_n = H_A + S = 3,066 + 2,024 = 5,090 m.\n• H_B = H_n − T = 5,090 − 2,473 = 2,617 m."
+          },
+          {
+            num: 27,
+            text: "Cao độ tương đối của một điểm là:",
+            options: [
+              "A. là khoảng cách theo phương dây dọi tính từ điểm đó tới mặt thủy chuẩn quy ước",
+              "B. là khoảng cách tương đối tới mặt thủy chuẩn",
+              "C. là khoảng cách tương đối theo phương dây dọi tính từ điểm đó so với mực nước biển",
+              "D. là khoảng cách theo phương dây dọi tính từ điểm đó tới mặt thủy chuẩn tương đối"
+            ],
+            correct: 0,
+            ref: "Chương 1 – Mục 1.2.2. Hệ thống độ cao, trang 2–3.",
+            explanation: "Độ cao tương đối của một điểm là khoảng cách theo phương dây dọi tính từ điểm đó tới mặt thủy chuẩn quy ước (mặt nước gốc quy ước)."
+          },
+          {
+            num: 28,
+            text: "Công dụng của mặt Ellipsoid:",
+            options: [
+              "A. Xác định độ cao của các điểm trên bề mặt đất",
+              "B. Xác định tọa độ của các điểm trên bề mặt đất",
+              "C. Xác định tọa độ và cao độ của các điểm",
+              "D. Xác định cao độ tương đối của một điểm trên mặt đất"
+            ],
+            correct: 1,
+            ref: "Chương 1 – Mục 1.3.1. Vị trí của điểm, trang 4.",
+            explanation: "Mặt Ellipsoid là mặt toán học quy chiếu dùng làm cơ sở xác định thành phần tọa độ của các điểm trên bề mặt đất (còn mặt Geoid dùng để xác định độ cao)."
+          },
+          {
+            num: 29,
+            text: "Các bộ phận số 2, 3 và 5 trên hình dưới đây là:",
+            extraHtml: svgMayThuyBinhNikon(),
+            options: [
+              "A. ốc cân bằng máy, ốc vi động ngang, kính vật",
+              "B. ốc cân bằng máy, ốc vi động ngang, kính mắt",
+              "C. đế máy, ốc điều quang, kính vật",
+              "D. ốc cân bằng máy, ốc vi động ngang, khe ngắm sơ bộ"
+            ],
+            correct: 1,
+            ref: "Chương 4 – Mục 4.2.1.b. Cấu tạo chi tiết máy thủy bình (Hình 4.3), trang 50.",
+            explanation: "Chú thích máy thủy bình Nikon AX-2s:\n(1) Đế máy; (2) Ốc cân bằng máy; (3) Ốc vi động ngang; (4) Bọt thủy tròn; (5) Kính mắt; (6) Kính vật; (7) Ốc điều quang; (8) Khe ngắm sơ bộ."
+          },
+          {
+            num: 30,
+            text: "Dùng máy kinh vỹ để đo cao lượng giác, thu được các kết quả sau: Chiều cao máy là 1,58m; số đọc chỉ giữa là g = 957; số đọc chỉ dưới là d=835; số đọc chỉ trên là t = 1078; số đọc góc đứng là 4°30’04’’; lấy K=100. Chênh cao giữa điểm đặt máy và điểm đặt mia là:",
+            options: [
+              "A. -2,839m",
+              "B. 2,524m",
+              "C. 3,15m",
+              "D. 2,66m"
+            ],
+            correct: 1,
+            ref: "Chương 4 – Mục 4.4. Đo cao lượng giác (Ví dụ 4.2), trang 56–57.",
+            explanation: "• n = t − d = 1,078 − 0,835 = 0,243 m; i = 1,58 m; g = 0,957 m; 2V = 9°00'08\".\n• h = ½ · K · n · sin(2V) + i − g = 0,5 · 100 · 0,243 · sin(9°00'08\") + 1,58 − 0,957 = 1,901 + 1,58 − 0,957 = 2,524 m."
+          }
+        ]
+      },
+
+      // =========================================================================
+      // ĐỀ 2 (22 CÂU)
+      // =========================================================================
+      2: {
+        id: 2,
+        title: "ĐỀ ÔN TẬP TRẮC NGHIỆM TRẮC ĐỊA XÂY DỰNG – ĐỀ 2",
+        suggestedMinutes: 50,
+        questions: [
+          {
+            num: 1,
+            text: "Lưới khống chế mặt bằng là:",
+            options: [
+              "A. là tập hợp các điểm khống chế ở ngoài thực địa có tọa độ (X,Y) được xác định với độ chính xác cao, được dùng làm cơ sở để xác định vị trí của các điểm cần đo.",
+              "B. là lưới khống chế tọa độ thống nhất trong toàn quốc phục vụ đo vẽ bản đồ địa hình, địa chính, nghiên cứu khoa học",
+              "C. là tập hợp các điểm khống chế ở ngoài thực địa, có cao độ (H) được xác định với độ chính xác cao, được dùng làm cơ sở để xác định cao độ của các điểm cần đo.",
+              "D. là lưới khống chế độ cao được phát triển từ lưới độ cao quốc gia, lưới độ cao kỹ thuật nhằm phục vụ cho việc lập lưới khống chế đo vẽ và đo đạc chi tiết địa hình."
+            ],
+            correct: 0,
+            ref: "Chương 5 – Mục 5.1.2. Lưới khống chế tọa độ (mặt bằng), trang 59.",
+            explanation: "Lưới khống chế mặt bằng là tập hợp các điểm khống chế ở ngoài thực địa có tọa độ (X,Y) được xác định với độ chính xác cao, dùng làm cơ sở xác định vị trí các điểm cần đo."
+          },
+          {
+            num: 2,
+            text: "Trong bình sai đường chuyền kinh vỹ, số hiệu chỉnh số gia tọa độ được tính theo nguyên tắc phân phối sai số khép và:",
+            options: [
+              "A. tỷ lệ thuận với độ dài cạnh",
+              "B. tỷ lệ thuận với số gia tọa độ",
+              "C. tỷ lệ thuận với tọa độ điểm",
+              "D. phân phối đều cho các góc"
+            ],
+            correct: 0,
+            ref: "Chương 5 – Mục 5.3 (Bước 7, trang 64) và Mục 5.4 (Bước 7, trang 70).",
+            explanation: "Số hiệu chỉnh số gia tọa độ V_Δx = −(fx/L)·S và V_Δy = −(fy/L)·S mang dấu ngược sai số khép và tỷ lệ thuận với độ dài cạnh S."
+          },
+          {
+            num: 3,
+            text: "Đường đồng mức là:",
+            options: [
+              "A. là giao tuyến giữa mặt đất tự nhiên với các mặt phẳng song song với mặt thủy chuẩn ở những độ cao khác nhau.",
+              "B. gồm hình dáng bên ngoài của mặt đất như cao, thấp, lồi, lõm, dốc, bằng phẳng. Người ta dùng đường đồng mức để biểu diễn những yếu tố ấy của địa hình.",
+              "C. là hình chiếu thu nhỏ của một khu vực mặt đất lên mặt phẳng ngang theo một phương pháp chiếu nào đó có kể đến ảnh hưởng độ cong trái đất.",
+              "D. là hình chiếu thu nhỏ của mặt cắt đứng mặt đất theo một hướng nào đó."
+            ],
+            correct: 0,
+            ref: "Chương 6 – Mục 6.1.3. Biểu diễn địa hình bằng đường đồng mức, trang 88.",
+            explanation: "Đường đồng mức là giao tuyến giữa mặt đất tự nhiên với các mặt phẳng song song với mặt thủy chuẩn ở những độ cao khác nhau."
+          },
+          {
+            num: 4,
+            text: "Khi đo điểm chi tiết bằng phương pháp toàn đạc dùng máy kinh vỹ cần xác định các thông số:",
+            options: [
+              "A. góc đứng, góc bằng, số đọc mia chỉ giữa",
+              "B. góc đứng, góc bằng, số đọc mia chỉ trên, giữa, dưới và chiều cao máy",
+              "C. số đọc mia chỉ trên, giữa, dưới",
+              "D. số đọc mia chỉ trên, giữa, dưới, góc đứng, góc bằng"
+            ],
+            correct: 1,
+            ref: "Chương 6 – Mục 6.2.2. Các bước thực hiện đo chi tiết, trang 91.",
+            explanation: "Cần xác định đầy đủ: góc đứng, góc bằng, số đọc mia chỉ trên, chỉ giữa, chỉ dưới và chiều cao máy (i)."
+          },
+          {
+            num: 5,
+            text: "Trong đo đạc bố trí các yếu tố của đường cong tròn thì chiều dài của đoạn tiếp đầu và tiếp cuối là:",
+            options: [
+              "A. R. α/2, trong đó R là bán kính cong, α là góc ngoặt của hướng tuyến.",
+              "B. R.tan(α/2), trong đó R là bán kính cong, α là góc ngoặt của hướng tuyến.",
+              "C. R.sinα , trong đó R là bán kính cong, α là góc ngoặt của hướng tuyến.",
+              "D. R - R.cosα , trong đó R là bán kính cong, α là góc ở tâm đường tròn chắn cung tròn."
+            ],
+            correct: 1,
+            ref: "Chương 7 – Mục 7.3.1. Các yếu tố của đường cong tròn, trang 106–107.",
+            explanation: "Chiều dài đoạn tiếp đầu và tiếp cuối đường cong tròn: T = TĐ = TC = R · tan(α/2)."
+          },
+          {
+            num: 6,
+            text: "Nhìn vào ống kính máy thủy bình với dây chữ thập như hình vẽ. Chỉ số đọc mia theo chỉ trên, chỉ giữa và chỉ dưới lần lượt là:",
+            extraHtml: svgMiaChuE_1501(),
+            options: [
+              "A. 1401; 1321; 1300",
+              "B. 1501; 1422; 1345",
+              "C. 1490; 1422; 1300",
+              "D. 1400; 1322; 1300"
+            ],
+            correct: 1,
+            ref: "Chương 3 – Mục 3.3.2 (Hình 3.10, trang 47) & Chương 4 – Mục 4.2.2, trang 50–51.",
+            explanation: "• Dây chỉ trên: t = 1501 mm; Dây chỉ giữa: g = 1422 mm; Dây chỉ dưới: d = 1345 mm.\n• Kiểm tra: (1501 + 1345)/2 = 1423 mm (lệch 1 mm so với 1422 mm, đạt yêu cầu)."
+          },
+          {
+            num: 7,
+            text: "Bài toán thuận: Cho tọa độ điểm A (XA= 878,228m; YA=971,956m); khoảng cách AB là SAB=383,473m; góc định hướng cạnh AB là αAB =113°54'25\". Tọa độ của điểm B bằng:",
+            options: [
+              "A. XB= 509,921m; YB=1951,261m",
+              "B. XB= 1963,203m; YB=1522,625m",
+              "C. XB= 722,825m; YB=1322,529m",
+              "D. XB= 572,799m; YB=1047,700m"
+            ],
+            correct: 2,
+            ref: "Chương 1 – Mục 1.4.1. Bài toán thuận, trang 5–6.",
+            explanation: "• Δx_AB = 383,473 · cos(113°54'25\") = −155,403 m ⇒ X_B = 878,228 − 155,403 = 722,825 m.\n• Δy_AB = 383,473 · sin(113°54'25\") = +350,573 m ⇒ Y_B = 971,956 + 350,573 = 1322,529 m."
+          },
+          {
+            num: 8,
+            text: "Bài toán tính chuyển góc định hướng: Cho đường chuyền A-B-C, góc định hướng cạnh AB là αAB =70°05'05\"; góc bằng ABC là β =153°18'49'' (β nằm bên phải hướng đo). Góc định hướng của cạnh BC là:",
+            options: [
+              "A. 90°25'34\"",
+              "B. 73°49'51\"",
+              "C. 96°46'15\"",
+              "D. 45°01'22\""
+            ],
+            correct: 2,
+            ref: "Chương 1 – Mục 1.4.3. Bài toán tính chuyền góc định hướng, trang 9–10.",
+            explanation: "Góc bằng nằm bên phải: α_BC = α_AB − β + 180° = 70°05'05\" − 153°18'49\" + 180° = 96°46'16\" (Đáp án ghi 96°46'15\")."
+          },
+          {
+            num: 9,
+            text: "Cho sơ đồ đường chuyền A-B-M như hình vẽ. Tọa độ điểm A (XA= 350,035m; YA=71,008m); tọa độ điểm B (XB= 544,362m; YB=270,900m); góc β =125°51'21'' (bên trái); độ dài đoạn BM=189,656m. Tọa độ của điểm M là:",
+            extraHtml: svgDuongChuyenABM(),
+            options: [
+              "A. XM= 143,631m; YM=-34,255m",
+              "B. XM= 106,233m; YM=407,111m",
+              "C. XM= 732,015m; YM= 243,407m",
+              "D. XM= 239,540m; YM=-295,228m"
+            ],
+            correct: 2,
+            ref: "Chương 1 – Mục 1.4 (Ví dụ 1.5), trang 11.",
+            explanation: "1. Giải nghịch AB: α_AB = 45°48'32\".\n2. Chuyền góc (bên trái): α_BM = 45°48'32\" + 125°51'21\" − 180° + 360° = 351°39'53\".\n3. Giải thuận BM: X_M = 544,362 + 189,656·cos(351°39'53\") = 732,015 m; Y_M = 270,900 + 189,656·sin(351°39'53\") = 243,407 m."
+          },
+          {
+            num: 10,
+            text: "Dùng máy kinh vỹ để đo góc bằng tại đỉnh II của đường chuyền I-II-III theo 2 vị trí bàn độ (thuận kính và đảo kính), kết quả đọc số thể hiện như sau:",
+            extraHtml: `
+              <div class="my-3 overflow-x-auto">
+                <table class="w-full max-w-xl mx-auto border-collapse border border-slate-300 text-xs sm:text-sm text-center bg-white">
+                  <thead>
+                    <tr class="bg-slate-100 font-bold text-slate-800">
+                      <th rowspan="2" class="border border-slate-300 px-2 py-1.5">Trạm đo</th>
+                      <th rowspan="2" class="border border-slate-300 px-2 py-1.5">Điểm đo</th>
+                      <th rowspan="2" class="border border-slate-300 px-2 py-1.5">Vị trí bàn độ</th>
+                      <th colspan="3" class="border border-slate-300 px-2 py-1.5">Trị số đọc nửa vòng đo</th>
+                    </tr>
+                    <tr class="bg-slate-50 font-semibold text-slate-700">
+                      <th class="border border-slate-300 px-2 py-1">độ</th>
+                      <th class="border border-slate-300 px-2 py-1">phút</th>
+                      <th class="border border-slate-300 px-2 py-1">giây</th>
+                    </tr>
+                  </thead>
+                  <tbody class="font-mono-tech">
+                    <tr>
+                      <td rowspan="4" class="border border-slate-300 font-bold">II</td>
+                      <td class="border border-slate-300">I</td>
+                      <td rowspan="2" class="border border-slate-300 font-sans">Thuận kính</td>
+                      <td class="border border-slate-300">31</td>
+                      <td class="border border-slate-300">28</td>
+                      <td class="border border-slate-300">42</td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-300">III</td>
+                      <td class="border border-slate-300">99</td>
+                      <td class="border border-slate-300">31</td>
+                      <td class="border border-slate-300">58</td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-300">III</td>
+                      <td rowspan="2" class="border border-slate-300 font-sans">Đảo kính</td>
+                      <td class="border border-slate-300">279</td>
+                      <td class="border border-slate-300">31</td>
+                      <td class="border border-slate-300">62</td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-300">I</td>
+                      <td class="border border-slate-300">211</td>
+                      <td class="border border-slate-300">28</td>
+                      <td class="border border-slate-300">43</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>`,
+            options: [
+              "A. β =68°03'18\"",
+              "B. β =43°17'07\"",
+              "C. β =98°03'16\"",
+              "D. β =24°24'13\""
+            ],
+            correct: 0,
+            ref: "Chương 2 – Mục 2.3.1. Phương pháp đo đơn giản (đo cung), trang 28–30.",
+            explanation: "• Thuận kính: β₁ = 99°31'58\" − 31°28'42\" = 68°03'16\".\n• Đảo kính: β₂ = 279°32'02\" − 211°28'43\" = 68°03'19\".\n• Trung bình: β = (β₁ + β₂)/2 = 68°03'17,5\" ≈ 68°03'18\"."
+          },
+          {
+            num: 11,
+            text: "Máy thủy bình đặt tại M, ngắm mia dựng tại đỉnh I, chỉ số đọc dây trên là t=2791, chỉ số đọc dây dưới là d=2543, hằng số máy K=100. Khoảng cách từ máy tới điểm đặt mia là:",
+            options: [
+              "A. 24,8m",
+              "B. 48,7m",
+              "C. 2667mm",
+              "D. 28,4m"
+            ],
+            correct: 0,
+            ref: "Chương 3 – Mục 3.3.2 (trang 46–47) & Chương 4 – Mục 4.3.2 (trang 54).",
+            explanation: "D = K · (t − d) = 100 · (2791 − 2543) = 24800 mm = 24,8 m."
+          },
+          {
+            num: 12,
+            text: "Máy thủy bình đặt tại M để đo chênh cao giữa 2 điểm A và B, ngắm mia dựng tại A, chỉ số đọc dây giữa là S=2519, quay máy ngắm mia tại B chỉ số đọc dây giữa là T=3943. Cao độ điểm A là HA = 3,158m. Cao độ tại điểm B là:",
+            options: [
+              "A. 1,734m",
+              "B. 1,424m",
+              "C. -1,424m",
+              "D. -1420,84m"
+            ],
+            correct: 0,
+            ref: "Chương 4 – Mục 4.3.2.a. Đo cao hình học từ giữa, trang 52–53.",
+            explanation: "• h_AB = S − T = 2,519 − 3,943 = −1,424 m.\n• H_B = H_A + h_AB = 3,158 − 1,424 = 1,734 m."
+          },
+          {
+            num: 13,
+            text: "Máy thủy bình đặt tại M để đo cao tỏa, điểm mốc là A có cao độ HA=2,560m; ngắm mia dựng tại A, chỉ số đọc dây giữa là S=1530, quay máy đọc tỏa các mia tại điểm B, C đọc được số đọc dây giữa là T1=3351 và T2=3934. Cao độ tại các điểm B và C là:",
+            options: [
+              "A. H1=2,903m; H2=3,606m",
+              "B. H1=0,739m; H2=0,156m",
+              "C. H1=2903,736m; H2=1530,926m",
+              "D. H1=1529,209m; H2=1528,626m"
+            ],
+            correct: 1,
+            ref: "Chương 4 – Mục 4.3.2.c. Phương pháp đo cao tỏa, trang 54–55.",
+            explanation: "• H_n = 2,560 + 1,530 = 4,090 m.\n• H₁ = 4,090 − 3,351 = 0,739 m; H₂ = 4,090 − 3,934 = 0,156 m."
+          },
+          {
+            num: 14,
+            text: "Bố trí 2 trạm đo bằng máy thủy bình để đo chênh cao giữa 2 điểm A và B nằm xa nhau; tại trạm đo thứ nhất số đọc chỉ giữa lần lượt là: S1 = 2258, T1=1783; tại trạm máy thứ 2 số đọc chỉ giữa lần lượt là S2=1530, T2=3934. Cao độ tại điểm A là HA = 4,322m. Cao độ tại B là:",
+            options: [
+              "A. 2,548m",
+              "B. 2,393m",
+              "C. 2,736m",
+              "D. -1924,678m"
+            ],
+            correct: 1,
+            ref: "Chương 4 – Mục 4.3.2.b. Đo cao nhiều trạm máy, trang 53.",
+            explanation: "• h_AB = (2,258 + 1,530) − (1,783 + 3,934) = −1,929 m.\n• H_B = 4,322 − 1,929 = 2,393 m."
+          },
+          {
+            num: 15,
+            text: "Cho lưới đường chuyền độ cao hở, A-B-C. Biết điểm A có cao độ HA = 3,334 m; điểm C có cao độ HC = 4,791 m; chênh cao h1 = 1791mm; h2= -343mm. Độ dài AB là S1=40,160m; độ dài BC là S2=34,313m; Sai số khép độ cao cho phép là [fh] = ±50√L (mm). Hãy bình sai và chọn lựa phương án cao độ điểm B là HB trong các phương án dưới đây:",
+            options: [
+              "A. 8,07m",
+              "B. 5,13m",
+              "C. 1,01m",
+              "D. 12,06m"
+            ],
+            correct: 1,
+            ref: "Chương 5 – Mục 5.6.1. Bình sai đường chuyền độ cao hở (Ví dụ 5.3), trang 82–84.",
+            explanation: "• f_h = (1791 − 343) − (4791 − 3334) = 1448 − 1457 = −9 mm.\n• V_h1 = −(−9 / 74,473) · 40,160 = +5 mm ⇒ h'₁ = 1796 mm = 1,796 m.\n• H_B = 3,334 + 1,796 = 5,130 m ≈ 5,13 m."
+          },
+          {
+            num: 16,
+            text: "Dùng máy thủy bình để bố trí điểm B với cao độ thiết kế là HTK=3,457m; biết cao độ mốc A là HA=3,108m. Ngắm Mia dựng tại A có số đọc là S=2258; Tìm số đọc mia cần thiết để bố trí cao độ điểm B:",
+            options: [
+              "A. 2630",
+              "B. 7749",
+              "C. 9630",
+              "D. 1909"
+            ],
+            correct: 3,
+            ref: "Chương 7 – Mục 7.2.3. Bố trí độ cao (Ví dụ 7.1), trang 99–100.",
+            explanation: "• H_n = 3,108 + 2,258 = 5,366 m.\n• T = H_n − H_TK = 5,366 − 3,457 = 1,909 m = 1909 mm."
+          },
+          {
+            num: 17,
+            text: "Để chuyển cao độ lên tầng, ta sử dụng máy thủy bình, dùng mia kết hợp với thước thép. Cao độ tại A là HA=1,075m; Số đọc mia là s=1778; t = 1533; Số đọc thước là b=12586; a=522. Cao độ tại B là:",
+            extraHtml: svgChuyenCaoDoLenTang(),
+            options: [
+              "A. -10,744m",
+              "B. 12,064m",
+              "C. -11,234m",
+              "D. 13,384m"
+            ],
+            correct: 3,
+            ref: "Chương 7 – Mục 7.2.3 (Chuyển cao độ lên tầng, Ví dụ 7.2), trang 100–101.",
+            explanation: "H_B = H_A + s + (b − a) − t = 1,075 + 1,778 + (12,586 − 0,522) − 1,533 = 13,384 m."
+          },
+          {
+            num: 18,
+            groupHeader: "ÁP DỤNG TỪ CÂU 18 ĐẾN CÂU 22: Cho đường chuyền độ cao hở như hình vẽ. Điểm A có cao độ HA = 3,001 m; điểm B có cao độ HB = 3,865 m; Sai số khép độ cao cho phép là [fh] = ±50√L (mm).",
+            groupExtraHtml: `
+              ${svgDuongChuyenHo()}
+              <div class="mt-2 overflow-x-auto">
+                <table class="w-full max-w-md mx-auto border-collapse border border-blue-200 text-xs sm:text-sm text-center bg-white">
+                  <thead>
+                    <tr class="bg-blue-100/70 font-bold text-blue-950">
+                      <th class="border border-blue-200 px-3 py-1.5">Tên cạnh đo</th>
+                      <th class="border border-blue-200 px-3 py-1.5">Chiều dài cạnh (m)</th>
+                      <th class="border border-blue-200 px-3 py-1.5">Chênh cao (mm)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="font-mono-tech">
+                    <tr><td class="border border-blue-200 py-1">1-2</td><td class="border border-blue-200 py-1">229</td><td class="border border-blue-200 py-1">2141</td></tr>
+                    <tr><td class="border border-blue-200 py-1">2-3</td><td class="border border-blue-200 py-1">138</td><td class="border border-blue-200 py-1">-1533</td></tr>
+                    <tr><td class="border border-blue-200 py-1">3-4</td><td class="border border-blue-200 py-1">221</td><td class="border border-blue-200 py-1">2078</td></tr>
+                    <tr><td class="border border-blue-200 py-1">4-5</td><td class="border border-blue-200 py-1">149</td><td class="border border-blue-200 py-1">-1810</td></tr>
+                  </tbody>
+                </table>
+              </div>`,
+            text: "Sai số khép cao độ fh là:",
+            options: [
+              "A. 42",
+              "B. 15",
+              "C. 12",
+              "D. 25"
+            ],
+            correct: 2,
+            ref: "Chương 5 – Mục 5.6.1. Bình sai lưới độ cao kỹ thuật – Đường chuyền hở, trang 82–84.",
+            explanation: "• ∑h_đo = 2141 − 1533 + 2078 − 1810 = +876 mm.\n• ∑h_lt = H_B − H_A = 3,865 − 3,001 = +0,864 m = +864 mm.\n• Sai số khép độ cao: f_h = ∑h_đo − ∑h_lt = 876 − 864 = +12 mm."
+          },
+          {
+            num: 19,
+            text: "Sai số khép độ cao cho phép [fh] là:",
+            options: [
+              "A. 29",
+              "B. 21",
+              "C. 43",
+              "D. 11"
+            ],
+            correct: 2,
+            ref: "Chương 5 – Mục 5.6.1 (Bước 2), trang 82–84.",
+            explanation: "• Tổng chiều dài: L = 229 + 138 + 221 + 149 = 737 m = 0,737 km.\n• [f_h] = ±50 · √0,737 = ±42,92 mm ≈ ±43 mm."
+          },
+          {
+            num: 20,
+            text: "Số hiệu chỉnh độ chênh cao của cạnh 4-5 là Vh4-5:",
+            options: [
+              "A. 33",
+              "B. -2",
+              "C. 8",
+              "D. 5"
+            ],
+            correct: 1,
+            ref: "Chương 5 – Mục 5.6.1 (Bước 3), trang 82–84.",
+            explanation: "• V_h4-5 = −(f_h / L) · S_4-5 = −(12 / 737) · 149 = −2,43 mm ≈ −2 mm."
+          },
+          {
+            num: 21,
+            text: "Độ chênh cao sau khi hiệu chỉnh của cạnh 3-4 là h’34:",
+            options: [
+              "A. 1234",
+              "B. 2074",
+              "C. 1123",
+              "D. 7891"
+            ],
+            correct: 1,
+            ref: "Chương 5 – Mục 5.6.1 (Bước 3 & 4), trang 82–84.",
+            explanation: "• V_h3-4 = −(12 / 737) · 221 = −3,60 mm ≈ −4 mm.\n• h'_34 = 2078 + (−4) = 2074 mm."
+          },
+          {
+            num: 22,
+            text: "Cao độ của đỉnh 3 là H3:",
+            options: [
+              "A. 4,222",
+              "B. 3,603",
+              "C. 6,654",
+              "D. 7,226"
+            ],
+            correct: 1,
+            ref: "Chương 5 – Mục 5.6.1 (Bước 4 & 5), trang 82–84.",
+            explanation: "• V_h1-2 = −(12/737)·229 = −4 mm ⇒ h'_12 = 2141 − 4 = 2137 mm = +2,137 m.\n• V_h2-3 = −(12/737)·138 = −2 mm ⇒ h'_23 = −1533 − 2 = −1535 mm = −1,535 m.\n• H₂ = 3,001 + 2,137 = 5,138 m ⇒ H₃ = 5,138 − 1,535 = 3,603 m."
+          }
+        ]
+      },
+
+      // =========================================================================
+      // ĐỀ 3 (30 CÂU)
+      // =========================================================================
+      3: {
+        id: 3,
+        title: "BÀI TẬP ÔN TẬP TRẮC NGHIỆM – TRẮC ĐỊA XÂY DỰNG – ĐỀ 3",
+        suggestedMinutes: 50,
+        questions: [
+          {
+            num: 1,
+            text: "Đo góc bằng AOB theo 2 vị trí bàn độ thuận kính và đảo kính, kết quả đọc số thể hiện ở bảng dưới đây. Giá trị đo góc bằng AOB là:",
+            extraHtml: `
+              <div class="my-3 overflow-x-auto">
+                <table class="w-full max-w-xl mx-auto border-collapse border border-slate-300 text-xs sm:text-sm text-center bg-white">
+                  <thead>
+                    <tr class="bg-slate-100 font-bold text-slate-800">
+                      <th rowspan="2" class="border border-slate-300 px-2 py-1.5">Trạm đo</th>
+                      <th rowspan="2" class="border border-slate-300 px-2 py-1.5">Điểm đo</th>
+                      <th rowspan="2" class="border border-slate-300 px-2 py-1.5">Vị trí bàn độ ngang</th>
+                      <th colspan="3" class="border border-slate-300 px-2 py-1.5">Trị số đọc nửa vòng đo</th>
+                    </tr>
+                    <tr class="bg-slate-50 font-semibold text-slate-700">
+                      <th class="border border-slate-300 px-2 py-1">độ</th>
+                      <th class="border border-slate-300 px-2 py-1">phút</th>
+                      <th class="border border-slate-300 px-2 py-1">(giây)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="font-mono-tech">
+                    <tr>
+                      <td rowspan="4" class="border border-slate-300 font-bold">O</td>
+                      <td class="border border-slate-300">A</td>
+                      <td rowspan="2" class="border border-slate-300 font-sans">Thuận kính</td>
+                      <td class="border border-slate-300">60</td>
+                      <td class="border border-slate-300">19</td>
+                      <td class="border border-slate-300">46</td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-300">B</td>
+                      <td class="border border-slate-300">63</td>
+                      <td class="border border-slate-300">32</td>
+                      <td class="border border-slate-300">32</td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-300">B</td>
+                      <td rowspan="2" class="border border-slate-300 font-sans">Đảo kính</td>
+                      <td class="border border-slate-300">243</td>
+                      <td class="border border-slate-300">32</td>
+                      <td class="border border-slate-300">35</td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-300">A</td>
+                      <td class="border border-slate-300">240</td>
+                      <td class="border border-slate-300">19</td>
+                      <td class="border border-slate-300">67</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>`,
+            options: [
+              "A. 5°05’03”",
+              "B. 31°10’12”",
+              "C. 3°12’37”",
+              "D. 54°24’19”"
+            ],
+            correct: 2,
+            ref: "Chương 2 (Đo góc) – Mục 2.3.1: Phương pháp đo đơn giản (đo cung), trang 28–30.",
+            explanation: "• Nửa lần đo thuận kính: β₁ = 63°32'32\" − 60°19'46\" = 3°12'46\".\n• Nửa lần đo đảo kính (240°19'67\" = 240°20'07\"): β₂ = 243°32'35\" − 240°20'07\" = 3°12'28\".\n• Trung bình: β = (3°12'46\" + 3°12'28\") / 2 = 3°12'37\"."
+          },
+          {
+            num: 2,
+            text: "Đo góc bằng AOC, màn hình đọc số như hình dưới đây. Giá trị đo góc bằng AOC là:",
+            extraHtml: svgDe3Cau2_4LCD(),
+            options: [
+              "A. 68°26’55”",
+              "B. 60°52’49”",
+              "C. 33°16’54”",
+              "D. 53°28’25”"
+            ],
+            correct: 3,
+            ref: "Chương 2 (Đo góc) – Mục 2.3.1: Phương pháp đo đơn giản (đo cung), trang 28–30.",
+            explanation: "• Đọc bàn độ ngang HA: Thuận kính a₁ = 85°17'30\", c₁ = 138°45'50\"; Đảo kính a₂ = 265°17'00\", c₂ = 318°45'30\".\n• β₁ = 138°45'50\" − 85°17'30\" = 53°28'20\".\n• β₂ = 318°45'30\" − 265°17'00\" = 53°28'30\".\n• β = (53°28'20\" + 53°28'30\") / 2 = 53°28'25\"."
+          },
+          {
+            num: 3,
+            text: "Máy thủy bình đặt tại M, ngắm mia dựng tại A, chỉ số đọc dây trên là t = 1436, chỉ số đọc dây dưới là d = 0958, hằng số máy K = 100. Khoảng cách giữa 2 điểm M và A bằng:",
+            options: [
+              "A. 48,7m",
+              "B. 47,8m",
+              "C. 28,5m",
+              "D. 95,6m"
+            ],
+            correct: 1,
+            ref: "Chương 3 (Đo chiều dài) – Mục 3.3.2, trang 46–47.",
+            explanation: "D = K · (t − d) = 100 · (1436 − 958) = 47800 mm = 47,8 m."
+          },
+          {
+            num: 4,
+            text: "Máy thủy bình đặt tại M, ngắm mia dựng tại A, chỉ số đọc dây trên là T = 4412, chỉ số đọc dây giữa là G = 4291, hằng số máy K = 100. Khoảng cách giữa 2 điểm M và A bằng:",
+            options: [
+              "A. 12,1m",
+              "B. 14,85m",
+              "C. 24,2m",
+              "D. 121m"
+            ],
+            correct: 2,
+            ref: "Chương 3 (Đo chiều dài) – Mục 3.3.2 (Ví dụ 3.1), trang 47.",
+            explanation: "Vì T − D = 2·(T − G) nên L = 2 · K · (T − G) = 2 · 100 · (4412 − 4291) = 200 · 121 = 24200 mm = 24,2 m."
+          },
+          {
+            num: 5,
+            text: "Dùng Máy kinh vĩ để đo chiều dài, máy đặt tại A, mia dựng tại B, chỉ số đọc mia như hình vẽ, số đọc trên bàn độ như hình vẽ (góc thiên đỉnh). Lấy hằng số máy K = 100. Khoảng cách giữa 2 điểm A và B bằng:",
+            extraHtml: svgDe3Cau5_LCD_Mia(),
+            options: [
+              "A. 10,07m",
+              "B. 22,42m",
+              "C. 10,903m",
+              "D. 8,33m"
+            ],
+            correct: 2,
+            ref: "Chương 3 (Đo chiều dài) – Mục 3.3.2 (Tia ngắm nghiêng), trang 47–48.",
+            explanation: "• Đọc mia: t = 1690 mm; g = 1635 mm; d = 1580 mm ⇒ n = t − d = 110 mm = 0,110 m.\n• Góc đứng từ góc thiên đỉnh Z = 95°22'40\": V = 90° − 95°22'40\" = −5°22'40\".\n• Khoảng cách nằm ngang: D = 100 · 0,110 · cos²(−5°22'40\") = 11 · 0,991216 = 10,903 m."
+          },
+          {
+            num: 6,
+            text: "Chỉ số đọc mia dây trên, dây giữa và dây dưới lần lượt là:",
+            extraHtml: svgDe3Cau6_Mia(),
+            options: [
+              "A. 1323; 1195 và 1069",
+              "B. 1313; 1295 và 1168",
+              "C. 1223; 1165 và 1069",
+              "D. 1205; 1091 và 0996"
+            ],
+            correct: 3,
+            ref: "Chương 3 – Mục 3.3.2 (Hình 3.10) & Chương 4 – Mục 4.2.2, trang 50–51.",
+            explanation: "• Dây trên nằm ngay trên vạch 12 dm (1200 mm) nửa vạch nhỏ → t = 1205 mm.\n• Dây giữa nằm ngay trên vạch 1090 mm một chút → g = 1091 mm.\n• Dây dưới nằm sát dưới vạch 1000 mm → d = 0996 mm."
+          },
+          {
+            num: 7,
+            text: "Dùng Máy kinh vĩ để đo chiều dài, máy đặt tại A, mia dựng tại B, chỉ số đọc mia như sau: chỉ trên T = 1293, chỉ dưới D = 1096, số đọc bàn độ đứng là 90°31’47”. Lấy hằng số máy K = 100. Khoảng cách giữa 2 điểm A và B bằng:",
+            options: [
+              "A. 8,07m",
+              "B. 19,70m",
+              "C. 21,01m",
+              "D. 12,06m"
+            ],
+            correct: 1,
+            ref: "Chương 3 (Đo chiều dài) – Mục 3.3.2, trang 47.",
+            explanation: "• n = T − D = 1293 − 1096 = 197 mm = 0,197 m.\n• V = 90° − 90°31'47\" = −0°31'47\".\n• D = 100 · 0,197 · cos²(−0°31'47\") = 19,698 m ≈ 19,70 m."
+          },
+          {
+            num: 8,
+            text: "Công dụng của mặt Geoid:",
+            options: [
+              "A. Xác định độ cao của các điểm trên bề mặt đất",
+              "B. Xác định tọa độ của các điểm trên bề mặt đất",
+              "C. Xác định tọa độ và cao độ của các điểm",
+              "D. Xác định cao độ tương đối của một điểm trên mặt đất"
+            ],
+            correct: 0,
+            ref: "Chương 1 (Những kiến thức chung về trắc địa) – Mục 1.2.1: Mặt thủy chuẩn, trang 2.",
+            explanation: "Mặt Geoid (mặt thủy chuẩn) có công dụng xác định độ cao của các điểm trên bề mặt đất (còn mặt Ellipsoid dùng để xác định tọa độ)."
+          },
+          {
+            num: 9,
+            text: "Các bộ phận số 4, 7 và 8 trên hình dưới đây là:",
+            extraHtml: svgMayThuyBinhNikon(),
+            options: [
+              "A. Bọt thủy tròn, ốc vi động ngang, kính mắt",
+              "B. Bọt thủy tròn, ốc chỉnh dây chữ thập, khe ngắm sơ bộ",
+              "C. Bọt thủy tròn, kính vật, kính mắt",
+              "D. Bọt thủy tròn, ốc điều quang, khe ngắm sơ bộ"
+            ],
+            correct: 3,
+            ref: "Chương 4 (Đo cao) – Mục 4.2.1 (b): Cấu tạo chi tiết máy thủy bình (Hình 4.3), trang 50.",
+            explanation: "Theo Hình 4.3 (máy thủy bình Nikon AX-2s): Số 4 là Bọt thủy tròn; Số 7 là Ốc điều quang; Số 8 là Khe ngắm sơ bộ."
+          },
+          {
+            num: 10,
+            text: "Đâu là mặt thủy chuẩn quốc gia?",
+            options: [
+              "A. bề mặt tự nhiên của trái đất",
+              "B. mặt nước biển trung bình đi qua trạm Nghiệm triều tại Hòn Dấu, Đồ Sơn, Hải Phòng",
+              "C. mặt Ellipsoid",
+              "D. mặt phẳng nằm ngang tại cao độ 0.00m"
+            ],
+            correct: 1,
+            ref: "Chương 1 – Mục 1.2.2 (trang 2) & Chương 4 – Mục 4.1 (trang 49).",
+            explanation: "Ở Việt Nam, mặt thủy chuẩn gốc quốc gia (mặt Geoid) được xác định đi qua trạm Nghiệm triều tại Hòn Dấu, Đồ Sơn, Hải Phòng (có cao độ bằng 0)."
+          },
+          {
+            num: 11,
+            text: "Cao độ tuyệt đối của một điểm là:",
+            options: [
+              "A. là khoảng cách theo phương dây dọi tính từ điểm đó tới mặt thủy chuẩn quy ước",
+              "B. là khoảng cách theo phương dây dọi tính từ điểm đó tới mặt đất",
+              "C. là khoảng cách theo phương dây dọi tính từ điểm đó so với mực nước biển",
+              "D. là khoảng cách theo phương dây dọi tính từ điểm đó tới mặt thủy chuẩn"
+            ],
+            correct: 3,
+            ref: "Chương 1 – Mục 1.2.2: Hệ thống độ cao (Hình 1.2), trang 3.",
+            explanation: "Độ cao tuyệt đối của một điểm là khoảng cách theo phương dây dọi tính từ điểm đó tới mặt thủy chuẩn (còn tới mặt thủy chuẩn quy ước gọi là độ cao tương đối)."
+          },
+          {
+            num: 12,
+            text: "Máy thủy bình đặt tại M để đo cao, điểm mốc là A có cao độ HA = 4,610m; ngắm mia dựng tại A, chỉ số đọc dây giữa là S = 4093, quay máy đọc tỏa các mia tại điểm B đọc được số đọc dây giữa là T = 1973. Cao độ tại các điểm B là:",
+            options: [
+              "A. H1 = 2,205m",
+              "B. H1 = 6,139m",
+              "C. H1 = 6,730m",
+              "D. H1 = 9,514m"
+            ],
+            correct: 2,
+            ref: "Chương 4 – Mục 4.3.2 (a & c), trang 52–55.",
+            explanation: "• h_AB = S − T = 4,093 − 1,973 = +2,120 m.\n• H_B = H_A + h_AB = 4,610 + 2,120 = 6,730 m."
+          },
+          {
+            num: 13,
+            text: "Trong các phát biểu sau đây, đâu là phát biểu đúng:",
+            options: [
+              "A. mặt Geoid biểu thị được dưới dạng 1 phương trình",
+              "B. phương dây dọi tại mọi điểm trên mặt đất luôn song song với nhau",
+              "C. tại mọi điểm trên mặt Geoid phương dây dọi luôn vuông góc với mặt Geoid",
+              "D. mặt Geoid trùng với mặt Ellipsoid"
+            ],
+            correct: 2,
+            ref: "Chương 1 – Mục 1.2.1 (trang 2) và Mục 1.3.1 (trang 3).",
+            explanation: "Mặt Geoid là mặt đẳng thế trọng trường tự nhiên nên tại mọi điểm trên mặt Geoid, phương dây dọi luôn vuông góc với mặt Geoid."
+          },
+          {
+            num: 14,
+            text: "Góc thiên đỉnh của 1 hướng ngắm là:",
+            options: [
+              "A. góc hợp bởi hướng ngắm và phương nằm ngang",
+              "B. góc hợp bởi hướng ngắm và hình chiếu của nó trên phương thẳng đứng",
+              "C. góc hợp bởi 2 hướng ngắm trong mặt phẳng nằm ngang",
+              "D. góc hợp bởi hướng ngắm và phương dây dọi"
+            ],
+            correct: 3,
+            ref: "Chương 2 (Đo góc) – Mục 2.1.1: Khái niệm góc đứng và góc bằng (Hình 2.3), trang 22–23.",
+            explanation: "Góc thiên đỉnh (Z) là góc hợp bởi hướng thiên đỉnh (phương dây dọi) và hướng ngắm, có giá trị từ 0° đến 180°."
+          },
+          {
+            num: 15,
+            text: "Thiết bị được sử dụng để đo khoảng cách là:",
+            options: [
+              "A. Máy kinh vĩ, máy thủy bình và máy toàn đạc điện tử",
+              "B. Máy kinh vĩ",
+              "C. Máy thủy bình",
+              "D. Máy toàn đạc điện tử"
+            ],
+            correct: 0,
+            ref: "Chương 3 – Mục 3.1 (trang 37) & Chương 1 – Mục 1.7 (trang 19–20).",
+            explanation: "Cả 3 loại máy đều đo được khoảng cách (máy thủy bình, kinh vĩ đo bằng phương pháp quang học; máy toàn đạc điện tử đo bằng sóng điện tử EDM)."
+          },
+          {
+            num: 16,
+            text: "Sử dụng máy kinh vĩ (tia ngắm nghiêng) để đo chiều dài, công thức tính chiều dài đo là:",
+            options: [
+              "A. K.n",
+              "B. 2.K.n",
+              "C. K.n.Cos2V",
+              "D. K.n.CosV2"
+            ],
+            correct: 2,
+            ref: "Chương 3 – Mục 3.3.2: Trường hợp tia ngắm nằm nghiêng (góc đứng V ≠ 0), trang 47.",
+            explanation: "Khoảng cách nằm ngang khi tia ngắm nghiêng: D_n = K · n · cos²V (ký hiệu trắc nghiệm là K.n.Cos2V)."
+          },
+          {
+            num: 17,
+            text: "Bài toán tính chuyển góc định hướng: Cho đường chuyền A-B-C, góc định hướng cạnh AB là αAB = 70°05’05”; góc bằng ABC là β = 153°18’49” (β nằm bên phải hướng đo). Góc định hướng của cạnh BC là:",
+            options: [
+              "A. 90°25’34”",
+              "B. 73°49’51”",
+              "C. 96°46’16”",
+              "D. 45°01’22”"
+            ],
+            correct: 2,
+            ref: "Chương 1 – Mục 1.4.3: Bài toán tính chuyền góc định hướng (Trường hợp 2), trang 9–10.",
+            explanation: "α_BC = α_AB − β + 180° = 70°05'05\" − 153°18'49\" + 180° = 250°05'05\" − 153°18'49\" = 96°46'16\"."
+          },
+          {
+            num: 18,
+            text: "Máy thủy bình đặt tại M để đo cao tỏa, điểm mốc là A có cao độ HA = 3,822m; ngắm mia dựng tại A, chỉ số đọc dây giữa là S = 1528, quay máy đọc tỏa các mia tại điểm B, C đọc được số đọc dây giữa là T1 = 1106 và T2 = 4020. Cao độ tại các điểm B và C là:",
+            options: [
+              "A. H1 = 4,244m; H2 = 4,268m",
+              "B. H1 = 0,739m; H2 = 0,156m",
+              "C. H1 = 4,244m; H2 = 1,330m",
+              "D. H1 = 1529,209m; H2 = 1528,626m"
+            ],
+            correct: 2,
+            ref: "Chương 4 – Mục 4.3.2 (c): Phương pháp đo cao tỏa (Ví dụ 4.1), trang 54–55.",
+            explanation: "• H_n = 3,822 + 1,528 = 5,350 m.\n• H_B = H₁ = 5,350 − 1,106 = 4,244 m.\n• H_C = H₂ = 5,350 − 4,020 = 1,330 m."
+          },
+          {
+            num: 19,
+            text: "Dùng máy kinh vĩ để đo cao lượng giác, thu được các kết quả sau: Chiều cao máy là 1,50m; số đọc chỉ giữa là g = 1317; số đọc chỉ dưới là d = 1049; số đọc chỉ trên là t = 1585; số đọc góc đứng là 3°32’57”; lấy K = 100. Chênh cao giữa điểm đặt máy và điểm đặt mia là:",
+            options: [
+              "A. 3,839m",
+              "B. 2,524m",
+              "C. 3,495m",
+              "D. 5,158m"
+            ],
+            correct: 2,
+            ref: "Chương 4 – Mục 4.4: Đo cao lượng giác (Ví dụ 4.2), trang 56–57.",
+            explanation: "• n = 1,585 − 1,049 = 0,536 m; i = 1,50 m; g = 1,317 m; 2V = 7°05'54\".\n• h = 0,5 · 100 · 0,536 · sin(7°05'54\") + 1,50 − 1,317 = 3,3118 + 0,183 = 3,4948 m ≈ 3,495 m."
+          },
+          {
+            num: 20,
+            text: "Máy thủy bình đặt tại M để đo cao, điểm mốc là A có cao độ HA = 3,562m; ngắm mia dựng tại A, chỉ số đọc dây giữa là S = 3651, quay máy đọc tỏa các mia tại điểm B đọc được số đọc dây giữa là T = 620. Cao độ tại các điểm B là:",
+            options: [
+              "A. H1 = 6,195m",
+              "B. H1 = 6,593m",
+              "C. H1 = 6,378m",
+              "D. H1 = 6,884m"
+            ],
+            correct: 1,
+            ref: "Chương 4 – Mục 4.3.2 (c): Phương pháp đo cao tỏa, trang 54–55.",
+            explanation: "• H_n = 3,562 + 3,651 = 7,213 m.\n• H_B = H₁ = 7,213 − 0,620 = 6,593 m."
+          },
+          {
+            num: 21,
+            text: "Cho kết quả 6 lần đo chiều dài đoạn thẳng AB như sau: L1 = 136,222m; L2 = 136,521m; L3 = 136,295m; L4 = 136,271m; L5 = 136,352m; L6 = 136,401m. Sai số trung phương một lần đo m là:",
+            options: [
+              "A. ±0,078m",
+              "B. ±0,097m",
+              "C. ±0,110m",
+              "D. ±0,107m"
+            ],
+            correct: 3,
+            ref: "Chương 1 – Mục 1.6.1 (b): Sai số trung phương (công thức Bessel, Ví dụ 1.6), trang 14–15.",
+            explanation: "• Trị trung bình: L̄ = 818,062 / 6 = 136,34367 m.\n• Tổng bình phương sai số: ∑v_i² = 0,057255 m².\n• m = ±√(0,057255 / (6 − 1)) = ±√0,011451 = ±0,1070 m."
+          },
+          {
+            num: 22,
+            text: "Muốn giảm sai số đo, hay muốn tăng độ chính xác kết quả đo thì phải:",
+            options: [
+              "A. giảm số lần đo",
+              "B. tăng số lần đo",
+              "C. tăng số lần đo khi đo góc và giảm số lần đo khi đo cạnh",
+              "D. đo vừa đủ"
+            ],
+            correct: 1,
+            ref: "Chương 1 – Mục 1.6.3: Sai số trung phương trị trung bình cộng, trang 18.",
+            explanation: "Từ công thức M = m / √n, muốn giảm sai số đo hay tăng độ chính xác kết quả đo thì phải tăng số lần đo n."
+          },
+          {
+            num: 23,
+            text: "Góc đứng của 1 hướng ngắm là:",
+            options: [
+              "A. góc hợp bởi hướng ngắm và phương nằm ngang",
+              "B. góc hợp bởi hướng ngắm và phương dây dọi",
+              "C. góc hợp bởi hướng ngắm và hình chiếu của nó trên phương thẳng đứng",
+              "D. góc hợp bởi 2 hướng ngắm trong mặt phẳng nằm ngang"
+            ],
+            correct: 0,
+            ref: "Chương 2 – Mục 2.1.1: Khái niệm góc đứng và góc bằng (Hình 2.2), trang 22.",
+            explanation: "Góc đứng (V) là góc hợp bởi hướng ngắm và phương nằm ngang (có giá trị từ −90° đến +90°)."
+          },
+          {
+            num: 24,
+            text: "Góc bằng là:",
+            options: [
+              "A. góc hợp bởi hướng ngắm và phương dây dọi",
+              "B. góc hợp bởi hướng ngắm và hình chiếu của nó trên phương thẳng đứng",
+              "C. góc hợp bởi hình chiếu của 2 hướng ngắm trên mặt phẳng nằm ngang",
+              "D. góc hợp bởi 2 hướng ngắm trong mặt phẳng nằm ngang"
+            ],
+            correct: 2,
+            ref: "Chương 2 – Mục 2.1.1: Khái niệm góc đứng và góc bằng (Hình 2.1), trang 22.",
+            explanation: "Góc bằng tạo bởi 2 hướng ngắm OA và OB là góc hợp bởi hình chiếu của 2 hướng ngắm đó trên mặt phẳng nằm ngang."
+          },
+          {
+            num: 25,
+            text: "Cho tọa độ điểm A (XA = 272,426m; YA = 707,076m) và điểm B (XB = 1001,780m; YB = 457,057m). Góc định hướng của cạnh AB là αAB bằng:",
+            options: [
+              "A. 341°04’44”",
+              "B. 318°13’40”",
+              "C. 227°11’49”",
+              "D. 354°54’54”"
+            ],
+            correct: 0,
+            ref: "Chương 1 – Mục 1.4.2: Bài toán nghịch (Hình 1.7 & Ví dụ 1.3), trang 7–9.",
+            explanation: "• Δx = 1001,780 − 272,426 = +729,354 m > 0.\n• Δy = 457,057 − 707,076 = −250,019 m < 0.\n• Góc 2 phương: r = arctan(250,019 / 729,354) = 18°55'16\".\n• Do Δx > 0, Δy < 0 (góc phần tư IV): α_AB = 360° − 18°55'16\" = 341°04'44\"."
+          },
+          {
+            num: 26,
+            text: "Cho tọa độ điểm A (XA = 1983,694m; YA = 128,018m); khoảng cách AB là SAB = 355,315m; góc định hướng cạnh AB là αAB = 151°22’07”. Tọa độ của điểm B là:",
+            options: [
+              "A. XB = 1671,827m; YB = 298,275m",
+              "B. XB = 222,979m; YB = 694,841m",
+              "C. XB = 1963,203m; YB = 1522,625m",
+              "D. XB = 1001,780m; YB = 457,057m"
+            ],
+            correct: 0,
+            ref: "Chương 1 – Mục 1.4.1: Bài toán thuận (Ví dụ 1.1), trang 5–6.",
+            explanation: "• Δx = 355,315 · cos(151°22'07\") = −311,867 m ⇒ X_B = 1983,694 − 311,867 = 1671,827 m.\n• Δy = 355,315 · sin(151°22'07\") = +170,257 m ⇒ Y_B = 128,018 + 170,257 = 298,275 m."
+          },
+          {
+            num: 27,
+            groupHeader: "PHẦN NÀY ÁP DỤNG TỪ CÂU 27 ĐẾN 30: Cho lưới đường chuyền dạng tam giác khép kín A-B-C-A, biết điểm A có tọa độ (XA = 1386,769m; YA = 380,022m); Góc định hướng cạnh AB là αAB = 69°46’04”, góc bằng tại các đỉnh βA = 52°32’53”; βB = 52°03’57”; βC = 75°22’16”, các cạnh AB = 45,741m; BC = 37,529m; CA = 37,26m.",
+            text: "Sai số khép góc fβ là:",
+            options: [
+              "A. 12”",
+              "B. -54”",
+              "C. -30”",
+              "D. -36”"
+            ],
+            correct: 1,
+            ref: "Chương 5 – Mục 5.4: Bình sai đường chuyền kinh vĩ kín (Bước 1, Ví dụ 5.2), trang 69–72.",
+            explanation: "• ∑β_đo = 52°32'53\" + 52°03'57\" + 75°22'16\" = 179°59'06\".\n• ∑β_LT = (3 − 2)·180° = 180°00'00\".\n• f_β = 179°59'06\" − 180°00'00\" = −54\"."
+          },
+          {
+            num: 28,
+            text: "Góc định hướng cạnh CA αCA là:",
+            options: [
+              "A. 211°02’29”",
+              "B. 308°34’28”",
+              "C. 302°19’15”",
+              "D. 299°50’29”"
+            ],
+            correct: 2,
+            ref: "Chương 5 – Mục 5.4: Bình sai đường chuyền kinh vĩ kín (Bước 2–4), trang 69–72.",
+            explanation: "• V_β = −(−54\") / 3 = +18\" ⇒ β'_A = 52°33'11\"; β'_B = 52°04'15\"; β'_C = 75°22'34\".\n• α_BC = 69°46'04\" − 52°04'15\" + 180° = 197°41'49\".\n• α_CA = 197°41'49\" − 75°22'34\" + 180° = 302°19'15\"."
+          },
+          {
+            num: 29,
+            text: "Sai số khép tọa độ toàn phần fS là:",
+            options: [
+              "A. 0,103m",
+              "B. 0,027m",
+              "C. -0,024m",
+              "D. 0,000204M"
+            ],
+            correct: 1,
+            ref: "Chương 5 – Mục 5.4: Bình sai đường chuyền kinh vĩ kín (Bước 5 & 6), trang 70–73.",
+            explanation: "• Δx_AB = +15,818 m; Δy_AB = +42,919 m\n• Δx_BC = −35,753 m; Δy_BC = −11,407 m\n• Δx_CA = +19,922 m; Δy_CA = −31,489 m\n• f_x = −0,013 m; f_y = +0,023 m ⇒ f_S = √((−0,0132)² + (0,0234)²) = 0,0268 m ≈ 0,027 m."
+          },
+          {
+            num: 30,
+            text: "Tọa độ điểm B là:",
+            options: [
+              "A. XB = 1297,596m; YB = 177,743m",
+              "B. XB = 1334,610m; YB = 161,450m",
+              "C. XB = -1837,158m; YB = -366,625m",
+              "D. XB = 1402,592m; YB = 422,932m"
+            ],
+            correct: 3,
+            ref: "Chương 5 – Mục 5.4: Bình sai đường chuyền kinh vĩ kín (Bước 7–9), trang 70–74.",
+            explanation: "• Tổng chiều dài: L = 45,741 + 37,529 + 37,260 = 120,530 m.\n• V_Δx_AB = −(−0,0132 / 120,530) · 45,741 = +0,005 m; V_Δy_AB = −(+0,0234 / 120,530) · 45,741 = −0,009 m.\n• Δx'_AB = 15,818 + 0,005 = +15,823 m; Δy'_AB = 42,919 − 0,009 = +42,910 m.\n• X_B = 1386,769 + 15,823 = 1402,592 m; Y_B = 380,022 + 42,910 = 422,932 m."
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG TRONG BỘ NHỚ (STATELESS - KHÔNG DÙNG LOCALSTORAGE)
+    // =========================================================================
+    let currentScreen = 'lobby'; // 'lobby' | 'quiz'
+    let currentExamId = null;
+    let resultFilter = 'all'; // 'all' | 'wrong' | 'unanswered'
+
+    // Trạng thái phiên làm bài hiện tại (chỉ tính giờ khi vào màn hình làm bài)
+    let activeQuizState = {
+      answers: {},
+      elapsedSeconds: 0,
+      isSubmitted: false,
+      timerId: null
+    };
+
+    // =========================================================================
+    // QUẢN LÝ ĐỒNG HỒ ĐẾM THỜI GIAN THỰC TẾ
+    // =========================================================================
+    function formatMMSS(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function formatMinutesSecondsText(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${mins} phút ${secs} giây`;
+    }
+
+    function stopTimer() {
+      if (activeQuizState.timerId) {
+        clearInterval(activeQuizState.timerId);
+        activeQuizState.timerId = null;
+      }
+      const timerIcon = document.getElementById('timerIcon');
+      if (timerIcon) timerIcon.classList.remove('animate-pulse');
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerUI();
+      if (currentScreen !== 'quiz' || activeQuizState.isSubmitted) return;
+
+      const timerIcon = document.getElementById('timerIcon');
+      if (timerIcon) timerIcon.classList.add('animate-pulse');
+
+      activeQuizState.timerId = setInterval(() => {
+        activeQuizState.elapsedSeconds += 1;
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timerDisplay');
+      if (display) {
+        display.textContent = formatMMSS(activeQuizState.elapsedSeconds);
+      }
+    }
+
+    // =========================================================================
+    // ĐIỀU HƯỚNG GIỮA MÀN HÌNH MỞ ĐẦU (LOBBY) VÀ MÀN HÌNH LÀM BÀI (QUIZ)
+    // =========================================================================
+    function showLobbyScreen() {
+      stopTimer();
+      currentScreen = 'lobby';
+      currentExamId = null;
+      resultFilter = 'all';
+      activeQuizState = {
+        answers: {},
+        elapsedSeconds: 0,
+        isSubmitted: false,
+        timerId: null
+      };
+
+      document.getElementById('lobbyScreen').classList.remove('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('flex');
+      document.getElementById('headerQuizActions').classList.add('hidden');
+      document.getElementById('headerQuizActions').classList.remove('flex');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startExamFromLobby(examId) {
+      stopTimer();
+      currentScreen = 'quiz';
+      currentExamId = examId;
+      resultFilter = 'all';
+      activeQuizState = {
+        answers: {},
+        elapsedSeconds: 0,
+        isSubmitted: false,
+        timerId: null
+      };
+
+      document.getElementById('lobbyScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      document.getElementById('quizScreen').classList.add('flex');
+      document.getElementById('headerQuizActions').classList.remove('hidden');
+      document.getElementById('headerQuizActions').classList.add('flex');
+
+      renderExam();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleBackToLobbyClick() {
+      if (currentScreen === 'lobby') return;
+      const answeredCount = Object.keys(activeQuizState.answers).length;
+
+      if (!activeQuizState.isSubmitted && answeredCount > 0) {
+        openCustomModal(
+          "Quay lại trang chọn đề?",
+          `Bạn đã chọn <b>${answeredCount}</b> câu hỏi ở <b>Đề số ${currentExamId}</b>. Nếu quay lại trang mở đầu, tiến trình làm bài hiện tại sẽ được đặt lại và đồng hồ sẽ dừng.`,
+          "Về trang chọn đề",
+          () => {
+            closeCustomModal();
+            showLobbyScreen();
+          }
+        );
+      } else {
+        showLobbyScreen();
+      }
+    }
+
+    function setResultFilter(filterType) {
+      resultFilter = filterType;
+      ['all', 'wrong', 'unanswered'].forEach(type => {
+        const btn = document.getElementById(`filter-${type}`);
+        if (!btn) return;
+        if (type === filterType) {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition";
+        }
+      });
+      renderExam();
+    }
+
+    function renderExam() {
+      if (!currentExamId) return;
+      const exam = EXAMS_DATA[currentExamId];
+      const state = activeQuizState;
+      const totalQ = exam.questions.length;
+
+      document.getElementById('totalCount').textContent = totalQ;
+      document.getElementById('paletteExamLabel').textContent = `Đề ${currentExamId} (${totalQ} câu)`;
+
+      // Ẩn/hiện banner kết quả nếu đề này đã nộp hay chưa
+      if (state.isSubmitted) {
+        renderResultBanner();
+        document.getElementById('submitBtn').classList.add('opacity-50', 'pointer-events-none');
+        document.getElementById('paletteSubmitBtn').classList.add('opacity-50', 'pointer-events-none');
+        document.querySelectorAll('.submitted-legend').forEach(el => el.classList.remove('hidden'));
+      } else {
+        document.getElementById('resultBanner').classList.add('hidden');
+        document.getElementById('submitBtn').classList.remove('opacity-50', 'pointer-events-none');
+        document.getElementById('paletteSubmitBtn').classList.remove('opacity-50', 'pointer-events-none');
+        document.querySelectorAll('.submitted-legend').forEach(el => el.classList.add('hidden'));
+      }
+
+      // Render danh sách câu hỏi
+      const container = document.getElementById('questionsContainer');
+      let html = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${exam.title}</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Hình thức: Trắc nghiệm khách quan (${totalQ} câu) • Thời gian gợi ý: ${exam.suggestedMinutes} phút</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold ${state.isSubmitted ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">
+            ${state.isSubmitted ? 'Đã nộp bài' : 'Đang tính giờ làm bài'}
+          </span>
+        </div>
+      `;
+
+      let renderedQuestionsCount = 0;
+
+      exam.questions.forEach((q) => {
+        const userChoice = state.answers[q.num];
+        const isAnswered = userChoice !== undefined;
+        const isCorrect = isAnswered && userChoice === q.correct;
+        const isWrong = isAnswered && userChoice !== q.correct;
+
+        // Lọc câu hỏi sau khi nộp bài nếu người dùng chọn chế độ lọc
+        let hideThisQuestion = false;
+        if (state.isSubmitted) {
+          if (resultFilter === 'wrong' && !isWrong) hideThisQuestion = true;
+          if (resultFilter === 'unanswered' && isAnswered) hideThisQuestion = true;
+        }
+
+        // Khối dữ kiện chung cho nhóm câu (hiển thị khi không lọc hoặc khi đang xem tất cả)
+        if (q.groupHeader && (!state.isSubmitted || resultFilter === 'all')) {
+          html += `
+            <div class="bg-blue-50/90 border-l-4 border-blue-600 rounded-r-2xl p-4 sm:p-5 shadow-xs">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-1">Dữ kiện chung</div>
+              <p class="text-sm font-semibold text-slate-800 leading-relaxed">${q.groupHeader}</p>
+              ${q.groupExtraHtml || ''}
+            </div>
+          `;
+        }
+
+        if (hideThisQuestion) return;
+        renderedQuestionsCount++;
+
+        // Trạng thái viền thẻ câu hỏi sau khi nộp
+        let cardBorder = "border-slate-200";
+        let statusBadge = "";
+        if (state.isSubmitted) {
+          if (isCorrect) {
+            cardBorder = "border-emerald-400 ring-1 ring-emerald-200";
+            statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ Đúng</span>`;
+          } else if (isWrong) {
+            cardBorder = "border-rose-400 ring-1 ring-rose-200";
+            statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">✕ Sai</span>`;
+          } else {
+            cardBorder = "border-amber-400 ring-1 ring-amber-200";
+            statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">! Chưa chọn</span>`;
+          }
+        }
+
+        html += `
+          <article id="q-card-${q.num}" class="question-card bg-white rounded-2xl border ${cardBorder} p-4 sm:p-6 shadow-xs transition-all">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-start gap-2.5">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-mono-tech text-xs sm:text-sm font-bold shrink-0">
+                  Câu ${q.num}
+                </span>
+                <h3 class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">${q.text}</h3>
+              </div>
+              ${statusBadge}
+            </div>
+
+            ${q.extraHtml || ''}
+
+            <div class="grid grid-cols-1 gap-2.5 mt-3">
+              ${q.options.map((opt, optIdx) => {
+                let optClass = "border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-slate-800";
+                let circleClass = "border-slate-300 text-slate-600 bg-white";
+                let markIcon = "";
+
+                if (!state.isSubmitted) {
+                  if (userChoice === optIdx) {
+                    optClass = "border-blue-600 bg-blue-50 text-blue-950 font-semibold ring-1 ring-blue-600";
+                    circleClass = "border-blue-600 bg-blue-600 text-white";
+                  }
+                } else {
+                  if (optIdx === q.correct) {
+                    optClass = "border-emerald-600 bg-emerald-50 text-emerald-950 font-semibold ring-1 ring-emerald-600";
+                    circleClass = "border-emerald-600 bg-emerald-600 text-white";
+                    markIcon = `<span class="ml-auto text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">Đáp án đúng</span>`;
+                  } else if (userChoice === optIdx && userChoice !== q.correct) {
+                    optClass = "border-rose-500 bg-rose-50 text-rose-950 line-through decoration-rose-400";
+                    circleClass = "border-rose-600 bg-rose-600 text-white";
+                    markIcon = `<span class="ml-auto text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded no-underline">Bạn chọn</span>`;
+                  } else {
+                    optClass = "border-slate-200 opacity-70 text-slate-600";
+                  }
+                }
+
+                const letter = ["A", "B", "C", "D"][optIdx];
+                const cleanOptText = opt.replace(/^[A-D]\.\s*/, "");
+
+                return `
+                  <button type="button"
+                    onclick="selectOption(${q.num}, ${optIdx})"
+                    ${state.isSubmitted ? 'disabled' : ''}
+                    class="w-full text-left p-3 sm:p-3.5 rounded-xl border transition-all flex items-center gap-3 ${optClass} ${state.isSubmitted ? 'cursor-default' : 'cursor-pointer'}">
+                    <span class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 ${circleClass}">
+                      ${letter}
+                    </span>
+                    <span class="text-xs sm:text-sm leading-snug">${cleanOptText}</span>
+                    ${markIcon}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${state.isSubmitted ? `
+              <div class="mt-4 pt-4 border-t border-slate-100 bg-slate-50 rounded-xl p-3.5 sm:p-4 text-xs sm:text-sm">
+                <div class="flex items-center gap-1.5 font-bold text-blue-800 mb-1">
+                  <span>📌 Vị trí giáo trình:</span>
+                  <span class="font-semibold text-slate-700">${q.ref}</span>
+                </div>
+                <div class="font-bold text-emerald-800 mt-2 mb-1">💡 Lời giải chi tiết & Chú thích:</div>
+                <div class="text-slate-700 whitespace-pre-line leading-relaxed">${q.explanation}</div>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      });
+
+      if (renderedQuestionsCount === 0) {
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-600 text-sm">
+            Không có câu hỏi nào thuộc mục lọc này.
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      updateProgressAndPalette();
+    }
+
+    // =========================================================================
+    // CHỌN ĐÁP ÁN & CẬP NHẬT QUESTION PALETTE
+    // =========================================================================
+    function selectOption(questionNum, optionIdx) {
+      if (activeQuizState.isSubmitted) return;
+      activeQuizState.answers[questionNum] = optionIdx;
+      renderExam();
+    }
+
+    function updateProgressAndPalette() {
+      const exam = EXAMS_DATA[currentExamId];
+      const state = activeQuizState;
+      const totalQ = exam.questions.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const completionPercent = Math.round((answeredCount / totalQ) * 100);
+
+      document.getElementById('answeredCount').textContent = answeredCount;
+      document.getElementById('livePercentBadge').textContent = `${completionPercent}%`;
+
+      // Render lưới Question Palette
+      const paletteGrid = document.getElementById('questionPaletteGrid');
+      paletteGrid.innerHTML = exam.questions.map(q => {
+        const userChoice = state.answers[q.num];
+        const isAnswered = userChoice !== undefined;
+        let btnStyle = "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+
+        if (!state.isSubmitted) {
+          if (isAnswered) {
+            btnStyle = "bg-blue-600 text-white border-blue-600 font-bold shadow-xs";
+          }
+        } else {
+          if (userChoice === q.correct) {
+            btnStyle = "bg-emerald-600 text-white border-emerald-600 font-bold";
+          } else {
+            btnStyle = "bg-rose-600 text-white border-rose-600 font-bold";
+          }
+        }
+
+        return `
+          <button type="button"
+            onclick="scrollToQuestion(${q.num})"
+            class="h-9 rounded-lg border text-xs font-mono-tech transition flex items-center justify-center ${btnStyle}">
+            ${q.num}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function scrollToQuestion(qNum) {
+      if (activeQuizState.isSubmitted && resultFilter !== 'all') {
+        setResultFilter('all');
+      }
+      const el = document.getElementById(`q-card-${qNum}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // =========================================================================
+    // NỘP BÀI, CHẤM ĐIỂM & TÍNH % HOÀN THÀNH + THỜI GIAN LÀM BÀI
+    // =========================================================================
+    function handleSubmitClick() {
+      if (!currentExamId || activeQuizState.isSubmitted) return;
+      const exam = EXAMS_DATA[currentExamId];
+      const totalQ = exam.questions.length;
+      const answeredCount = Object.keys(activeQuizState.answers).length;
+      const remaining = totalQ - answeredCount;
+
+      if (remaining > 0) {
+        openCustomModal(
+          "Xác nhận nộp bài",
+          `Bạn mới hoàn thành <b>${answeredCount}/${totalQ}</b> câu (${Math.round((answeredCount / totalQ) * 100)}%). Còn <b>${remaining}</b> câu chưa chọn đáp án. Bạn có chắc chắn muốn nộp bài ngay không?`,
+          "Nộp bài ngay",
+          () => executeSubmit()
+        );
+      } else {
+        openCustomModal(
+          "Hoàn tất & Nộp bài",
+          `Bạn đã hoàn thành 100% (${totalQ}/${totalQ} câu). Nhấn xác nhận để dừng đồng hồ và xem kết quả chi tiết.`,
+          "Chấm điểm ngay",
+          () => executeSubmit()
+        );
+      }
+    }
+
+    function executeSubmit() {
+      closeCustomModal();
+      activeQuizState.isSubmitted = true;
+      stopTimer();
+      renderExam();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderResultBanner() {
+      const exam = EXAMS_DATA[currentExamId];
+      const state = activeQuizState;
+      const totalQ = exam.questions.length;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      exam.questions.forEach(q => {
+        const ans = state.answers[q.num];
+        if (ans !== undefined) {
+          answeredCount++;
+          if (ans === q.correct) {
+            correctCount++;
+          } else {
+            wrongCount++;
+          }
+        }
+      });
+
+      const skippedCount = totalQ - answeredCount;
+      const completionPercent = ((answeredCount / totalQ) * 100).toFixed(1).replace(/\.0$/, '');
+      const accuracyPercent = ((correctCount / totalQ) * 100).toFixed(1).replace(/\.0$/, '');
+      const scoreNum = (correctCount / totalQ) * 10;
+      const score10 = scoreNum.toFixed(2);
+
+      let gradeLabel = "Cần ôn thêm";
+      if (scoreNum >= 8.5) gradeLabel = "Xuất sắc (Loại Giỏi)";
+      else if (scoreNum >= 7.0) gradeLabel = "Khá (Đạt tốt)";
+      else if (scoreNum >= 5.0) gradeLabel = "Đạt yêu cầu (Trung bình)";
+
+      document.getElementById('resultExamTitle').textContent = `KẾT QUẢ BÀI LÀM - ĐỀ SỐ ${currentExamId}`;
+      document.getElementById('statCompletionPercent').textContent = `${completionPercent}%`;
+      document.getElementById('statCompletionDetail').textContent = `Đã làm ${answeredCount}/${totalQ} câu • Chưa làm: ${skippedCount} câu`;
+      document.getElementById('statCompletionBar').style.width = `${completionPercent}%`;
+
+      document.getElementById('statTimeTaken').textContent = formatMinutesSecondsText(state.elapsedSeconds);
+      document.getElementById('statTimeCompare').textContent = `Thời gian gợi ý: ${exam.suggestedMinutes} phút`;
+
+      document.getElementById('statScore10').textContent = `${score10} / 10`;
+      document.getElementById('statCorrectCount').textContent = `Đúng: ${correctCount} • Sai: ${wrongCount} • Bỏ trống: ${skippedCount}`;
+
+      document.getElementById('statGradeLabel').textContent = gradeLabel;
+      document.getElementById('statAccuracyPercent').textContent = `Tỷ lệ trả lời đúng: ${accuracyPercent}% (${correctCount}/${totalQ} câu)`;
+
+      document.getElementById('resultBanner').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // LÀM LẠI ĐỀ NÀY (RESET PHIÊN CỦA ĐỀ HIỆN TẠI)
+    // =========================================================================
+    function resetCurrentExam() {
+      if (!currentExamId) return;
+      openCustomModal(
+        "Làm lại đề thi này?",
+        `Toàn bộ đáp án đã chọn và thời gian làm bài của <b>Đề số ${currentExamId}</b> sẽ được đặt lại về 00:00. Bạn muốn tiếp tục chứ?`,
+        "Làm lại từ đầu",
+        () => {
+          closeCustomModal();
+          startExamFromLobby(currentExamId);
+        }
+      );
+    }
+
+    // =========================================================================
+    // ĐIỀU KHIỂN MODAL XÁC NHẬN TÙY CHỈNH
+    // =========================================================================
+    function openCustomModal(title, messageHtml, confirmText, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').innerHTML = messageHtml;
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      confirmBtn.textContent = confirmText;
+      confirmBtn.onclick = onConfirm;
+
+      const modal = document.getElementById('customModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomModal() {
+      const modal = document.getElementById('customModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Khởi chạy ở Màn hình mở đầu (Lobby Screen) - chưa tính giờ
+    window.addEventListener('DOMContentLoaded', () => {
+      showLobbyScreen();
+    });
+  </script>
+</body>
+</html>
